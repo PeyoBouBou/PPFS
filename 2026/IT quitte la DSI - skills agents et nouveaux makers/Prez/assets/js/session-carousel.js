@@ -576,7 +576,7 @@
   var slideFrame = slideStage.querySelector(".session-slide-page");
   var slideEffect = document.getElementById("session-slide-effect");
   var presentationSlides = [
-    ["slides/slide-01.html","Maker, what else ?"],
+    ["slides/slide-01.html","Les Maker font leur liste au Père Noël."],
     ["slides/slide-02.html","Les avantages"],
     ["slides/slide-03.html","Les dérives"],
     ["slides/slide-04.html","Gouvernance ? - L'accompagnement"],
@@ -1041,6 +1041,13 @@
     var title = slideTitle(slideIndex);
     slideStage.setAttribute("aria-label",title);
     entryStatus.textContent = title + " (" + (slideIndex+1) + "/" + presentationSlides.length + ")";
+    startWishlist();
+  }
+  function startWishlist() {
+    if (sessionView === "slide" && slideIndex === 0) {
+      // Local file iframes have opaque origins; this message carries no data.
+      slideFrame.contentWindow.postMessage("ppfs:show-wishlist","*");
+    }
   }
   function drawSlideEffect(x,y,scale,opacity) {
     slideEffect.style.setProperty("--effect-x",x+"px");
@@ -1199,6 +1206,7 @@
     entryScene.setAttribute("aria-busy","true");
     entryScene.focus({preventScroll:true});
     slideFrame.title = slideTitle(0);
+    slideFrame.addEventListener("load",startWishlist,{once:true});
     slideFrame.src = presentationSlides[0][0];
     if (motion.matches) { showFirstSlide(); return; }
     dive = {elapsed:0};

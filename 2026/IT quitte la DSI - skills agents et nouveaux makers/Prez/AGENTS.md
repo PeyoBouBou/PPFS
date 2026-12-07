@@ -70,7 +70,7 @@ Fil rouge : la métaphore de Noël.
 
 | Slide | Titre | Accroche en place | Reste à préciser |
 | --- | --- | --- | --- |
-| 1 | Maker, what else ? | Qu'est-ce qu'un maker met sur sa liste de Noël ? | Développer l'accroche ; le marqueur actuel ne donne pas de consigne plus précise. |
+| 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, sur le même fond PPFS à flocons que l'ouverture. | Aucun texte provisoire. |
 | 2 | Les avantages | Le Père Noël ouvre quatre boîtes de cadeaux pour les makers. | Le contenu des quatre boîtes. |
 | 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
 | 4 | Gouvernance ? L'accompagnement | Les parents accompagnent les enfants au parc pour les aider à utiliser leurs cadeaux. | Le lien avec l'accompagnement des makers. |
@@ -85,6 +85,7 @@ Le contenu sera affiné au fur et à mesure : ne pas inventer de contenu au-del�
 - Le site sert uniquement de référence visuelle. La présentation ne doit jamais le charger ni en dépendre.
 - Centraliser les couleurs, polices et tailles dans des variables CSS, dans `assets/css/theme.css`.
 - Les slides et `index.html` utilisent ces variables : ne pas recopier les valeurs en dur dans chaque fichier.
+- Pour les titres qui alternent les deux styles, appliquer `.gt` du thème PPFS au texte principal et `.noel-texte` de `assets/css/noel.css` à la mention de Noël.
 
 ## Architecture
 
@@ -103,9 +104,11 @@ La présentation doit rester simple, modulaire et facilement modifiable.
     ├── css/
     │   ├── theme.css       variables de la DA (couleurs, polices)
     │   ├── main.css        styles de index.html
-    │   └── slide.css       styles communs aux slides
+    │   ├── slide.css       styles communs aux slides
+    │   └── noel.css        accent de Noël réutilisable
     ├── js/
-    │   ├── lobby-effects.js     effets du carrousel d'ouverture
+    │   ├── lobby-effects.js     effets de l'ouverture et du fond de la slide 1
+    │   ├── slide-wishlist.js   écriture animée de la liste de Noël
     │   └── session-carousel.js  navigation et animations de l'avatar
     └── images/
         ├── cadres/         images des 4 cadres
@@ -212,4 +215,4 @@ Une modification n'est terminée que si :
 5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
 6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
 7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
-8. **[À FAIRE]** Finaliser les six textes provisoires recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.
+8. **[À FAIRE]** Finaliser les cinq textes provisoires des slides 2 à 6 recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.

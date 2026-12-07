@@ -27,7 +27,8 @@
   j();
   if (!F) {
     ke(hero);
-    Se(hero.querySelector(".orbit"));
+    var orbit = hero.querySelector(".orbit");
+    if (orbit) Se(orbit);
   }
 
   hero.closest(".ppfs").classList.add("js");

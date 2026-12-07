@@ -22,3 +22,107 @@ body.ppfs.slide {
   margin-top: 1rem;
   font-size: clamp(1.25rem, 3vw, 2.5rem);
 }
+
+body.ppfs.wishlist-slide {
+  place-items: stretch;
+  padding: 0;
+}
+
+.wishlist-slide .wishlist-hero {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(.75rem, 3vh, 2.25rem) clamp(.65rem, 3vw, 3rem);
+}
+
+.wishlist-hero .slide-content {
+  position: relative;
+  z-index: 2;
+}
+
+.wishlist-slide .slide-title {
+  font-family: var(--fd);
+  font-size: clamp(1.4rem, min(4.8vw, 6vh), 4.5rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  text-align: center;
+  margin: 0 0 clamp(.45rem, 2vh, 1.5rem);
+  line-height: 1;
+}
+
+.wishlist-slide .slide-title > span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.wishlist-slide .slide-title .noel-texte {
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-slide .slide-title .gt,
+  .wishlist-hero .blob { animation: none; }
+}
+
+.wishlist-slide .wishlist {
+  box-sizing: border-box;
+  width: min(96%, 54rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vh, 4rem) clamp(1.1rem, 5vw, 4.5rem);
+  list-style: none;
+  background: url("../images/parchemin.webp") center / 100% 100% no-repeat;
+  color: #342016;
+  font: 600 clamp(.85rem, min(3.4vh, 3.15vw), 2rem)/1.42 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.wishlist li {
+  margin: 0 0 .22em;
+}
+
+.wishlist li > span {
+  position: relative;
+  display: inline-block;
+}
+
+.wishlist li > span::before {
+  content: "–";
+  margin-right: .35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wishlist-pending .wishlist li { opacity: 0; }
+
+  .wishlist-writing .wishlist li > span {
+    animation: wishlist-ink .65s linear calc(var(--line) * .72s) both;
+  }
+
+  .wishlist-writing .wishlist li {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .wishlist-writing .wishlist li::after {
+    content: "";
+    position: absolute;
+    bottom: .24em;
+    width: 3.4em;
+    aspect-ratio: 907 / 852;
+    background: url("../images/plume_ecrire.png") center / contain no-repeat;
+    pointer-events: none;
+    animation: wishlist-quill .65s linear calc(var(--line) * .72s) both;
+  }
+
+  @keyframes wishlist-ink {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes wishlist-quill {
+    0% { left: 0; opacity: 0; }
+    5%, 95% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+}

@@ -1,0 +1,11 @@
+.noel-texte {
+  color: #ffe5a0;
+}
+
+@supports (background-clip: text) {
+  .noel-texte {
+    background: linear-gradient(92deg, #ff929b, #ffe5a0, #83e5af);
+    background-clip: text;
+    color: transparent;
+  }
+}

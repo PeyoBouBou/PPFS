@@ -100,6 +100,7 @@
 .ppfs .hero canvas.hexnet{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.9;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 42%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 42%,#000 72%)}
 .ppfs .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(0,180,220,.16),transparent 62%)}
 .ppfs .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--deep))}
+.ppfs .pps-neige{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%)}
 .ppfs .hero .wrap{width:100%;max-width:1400px}
 .ppfs .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center}
 .ppfs .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
