@@ -72,7 +72,7 @@ Fil rouge : la métaphore de Noël.
 | --- | --- | --- | --- |
 | 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, puis trois radars se succèdent : Excel, Low code et IA. | Aucun texte provisoire. |
 | 2 | Livraison de cadeaux du Père Noël | Quatre zooms successifs révèlent les avantages et les limites sur un parchemin, puis une conclusion s’affiche. | Aucun texte provisoire. |
-| 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
+| 3 | Mais tous les cadeaux ne sont pas parfaits | Quatre zooms révèlent les difficultés de collaboration, de maîtrise, de management et de financement de l’IA, puis une conclusion s’affiche. | Aucun texte provisoire. |
 | 4 | Gouverner c’est aider à utiliser | Quatre cadeaux illustrent la vision plateforme, la formation et l’accompagnement, le coût des usages et le BYO-AI. | Aucun texte provisoire. |
 | 5 | Le Père Noël n’existe pas | Cinq phrases sur la gouvernance montent au centre, restent lisibles, puis leurs lettres se dispersent en feu d’artifice. | Aucun texte provisoire. |
 | 6 | Aucun titre affiché | Logo PPFS centré en haut et message de remerciement invitant à donner un retour sur la session. | Aucun texte provisoire. |
@@ -107,7 +107,7 @@ La présentation doit rester simple, modulaire et facilement modifiable.
     │   ├── slide.css       styles communs aux slides
     │   └── noel.css        accent de Noël réutilisable
     ├── js/
-    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1, 2 et 4 à 6
+    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1 à 6
     │   ├── slide-wishlist.js   écriture animée de la liste de Noël
     │   ├── slide-gifts.js      zooms et parchemins des quatre cadeaux
     │   ├── slide-fireworks.js  apparition et dispersion des phrases
@@ -164,7 +164,7 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
 - Sur la slide 1, une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
-- Sur les slides 2 et 4, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide suivante. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide précédente.
+- Sur les slides 2 à 4, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide suivante. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide précédente.
 - Sur la slide 5, chaque phrase monte du bas en grossissant et reste affichée sur deux lignes. Au clic ou à la touche d’avance, ses lettres se dispersent tandis que la phrase suivante monte derrière elles. Le dernier feu d’artifice précède le passage à la slide 6. Le retour remonte les phrases jusqu’à l’image seule, puis revient à la slide 4. En mouvement réduit, les phrases se remplacent sans animation.
 - Depuis l'atelier, le retour ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
 - Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
@@ -183,7 +183,8 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
   - **Roue** : l'avatar sort et revient par la droite. La slide de destination glisse depuis la droite et l'ancienne sort par la gauche.
   - **Plongeon** : la slide de destination se dévoile en cercle, au point d'impact et au rythme de l'ondulation.
   - **Portail** : la slide de destination est visible en miniature dans une porte qui se dessine du bas vers le haut à côté de l'avatar. Il la franchit au moment du zoom, jusqu'à ce que la slide remplisse l'écran.
-- **Mouvement réduit** : l'atelier et les slides s'ouvrent sans leurs animations de passage.
+- **Dernière slide** : une fois la transition terminée, l’avatar se retourne vers le public et salue d’une main en continu. Le salut s’arrête en quittant la slide.
+- **Mouvement réduit** : l'atelier et les slides s'ouvrent sans leurs animations de passage. Sur la dernière slide, l’avatar tient une pose fixe face au public, main levée.
 
 ## Méthode de développement
 
@@ -221,4 +222,4 @@ Une modification n'est terminée que si :
 5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
 6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
 7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
-8. **[À FAIRE]** Finaliser le contenu de la slide 3 recensé dans « Slides intégrées et contenu à compléter ».
+8. **[FAIT]** Remplacer les textes provisoires des six slides par le contenu final.
