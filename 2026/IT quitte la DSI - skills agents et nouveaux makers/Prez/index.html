@@ -159,10 +159,18 @@
   <span class="maker-dream-dust"></span>
 </div>
       <div class="maker-frames" id="maker-gallery">
-        <figure class="maker-frame" id="maker-frame-1" role="img" aria-label="Cadre vide 1"><div class="maker-frame-mat"></div></figure>
-        <figure class="maker-frame" id="maker-frame-2" role="img" aria-label="Cadre vide 2"><div class="maker-frame-mat"></div></figure>
-        <figure class="maker-frame" id="maker-frame-3" role="img" aria-label="Cadre vide 3"><div class="maker-frame-mat"></div></figure>
-        <figure class="maker-frame" id="maker-frame-4" role="img" aria-label="Cadre vide 4"><div class="maker-frame-mat"></div></figure>
+        <figure class="maker-frame" id="maker-frame-1">
+          <div class="maker-frame-mat"><img src="assets/images/cadres/PPFS2022-Gouverner_la_gouvernance_Power_Platform.jpeg" alt="PPFS 2022 : Gouverner la gouvernance Power Platform" decoding="async"></div>
+        </figure>
+        <figure class="maker-frame" id="maker-frame-2">
+          <div class="maker-frame-mat"><img src="assets/images/cadres/PPFS2023-Débloquez_le_potentiel_de_la_Power_Platform.jpg" alt="PPFS 2023 : Débloquez le potentiel de la Power Platform" decoding="async"></div>
+        </figure>
+        <figure class="maker-frame" id="maker-frame-3">
+          <div class="maker-frame-mat"><img src="assets/images/cadres/PPFS2024-AI_vs_LowCode.PNG" alt="PPFS 2024 : AI vs LowCode" decoding="async"></div>
+        </figure>
+        <button type="button" class="maker-frame" id="maker-frame-4" aria-label="Ouvrir la première slide : L’IT quitte la DSI" disabled>
+          <span class="maker-frame-mat"><img src="assets/images/cadres/PPFS2026-l-it-quitte-la-dsi.png" alt="" decoding="async"></span>
+        </button>
       </div>
       <div id="maker-room-actors"></div>
       
@@ -204,6 +212,10 @@
       <path d="M3 141h90" stroke="#71543a" stroke-width="6" stroke-linecap="round"/>
     </svg>
   </div>
+  <section id="session-slide-stage" aria-label="Slides de la présentation" tabindex="-1" hidden>
+    <iframe class="session-slide-page" title="Slide de la présentation" tabindex="-1"></iframe>
+    <div id="session-slide-effect" aria-hidden="true"></div>
+  </section>
   <p class="maker-sr" id="session-entry-status" role="status" aria-live="polite"></p>
 </main>
 <p id="session-entry-error" role="alert" hidden></p>

@@ -19,11 +19,11 @@ Speakers : **Pierre Bourdial** et **Nicolas Kirrmann** (Microsoft).
 
 Titre de la session : **L'IT quitte la DSI.** Voir aussi l'image du 4e cadre (`assets/images/cadres/PPFS2026-l-it-quitte-la-dsi.png`).
 
-La présentation est animée par un petit avatar, dans une page HTML unique (`index.html`) qui s'ouvre dans un navigateur, sans connexion Internet.
+La présentation s'ouvre hors ligne depuis `index.html`. Cette page contient l'ouverture et l'atelier, pilote l'avatar et affiche les six slides HTML locales.
 
 ## Éléments existants à préserver
 
-Une partie des animations et des éléments visuels est déjà implémentée dans `index.html`.
+L'ouverture animée, l'entrée dans l'atelier, le plongeon dans le quatrième cadre et les transitions entre slides sont en place. `index.html` contient les scènes, `assets/css/main.css` leurs styles, et `assets/js/session-carousel.js` pilote l'avatar et la navigation.
 
 Avant toute modification :
 
@@ -38,16 +38,16 @@ Les éléments marqués **[EXISTE]** dans le déroulé ci-dessous sont implémen
 
 ## Déroulé de la présentation
 
-Chaque étape avance avec la flèche droite (ou un clic sur l'élément indiqué).
+Le carrousel d'ouverture défile automatiquement. Les autres étapes avancent au clavier ou à la télécommande, ou par clic lorsqu'un bouton est indiqué.
 
 | #    | Étape                                                        | Statut                                                       |
 | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | Carrousel d'ouverture animé par l'avatar : titre et intervenants, remerciements aux sponsors, puis self check-in (QR code de l'Amphi C001). | [EXISTE] |
-| 2    | Au clic sur le bouton ou interaction clavier : zoom sur l'avatar, qui entre dans une porte menant à un atelier. | [EXISTE], sauf le déclenchement par la flèche droite [À FAIRE] |
+| 2    | Au clic sur « Démarrer la session », ou avec Flèche droite, PageDown ou Espace : zoom sur l'avatar, qui franchit la porte de l'atelier. | [EXISTE] |
 | 3    | Dans l'atelier, l'avatar fait le tour de l'établi et s'accoude sur l'établi l'air pensif. | [EXISTE]                                                     |
-| 4    | Quatre cadres sont affichés en fond, derrière l'avatar (voir « Les cadres »). | [EXISTE] pour l'affichage, contenu des cadres [À FAIRE]      |
-| 5    | Flèche droite ou clic sur le 4e cadre : l'avatar plonge dans le 4e cadre (titre de la session 2026), puis la slide 1 s'affiche. | [À FAIRE]                                                    |
-| 6    | Slides 1 à 6 : l'avatar est visible de dos, au premier plan, et regarde le contenu de la slide affichée. | [À FAIRE]                                                    |
+| 4    | Quatre cadres affichent les visuels des sessions derrière l'avatar (voir « Les cadres »). | [EXISTE] |
+| 5    | Flèche droite, PageDown, Espace ou clic sur le 4e cadre : l'avatar plonge dans le cadre 2026, puis la slide 1 s'affiche. | [EXISTE] |
+| 6    | Slides 1 à 6 : l'avatar réalise une figure entre deux slides, puis se replace de dos au premier plan. | [EXISTE] |
 
 ## Les cadres
 
@@ -60,22 +60,22 @@ Les images sont stockées dans `assets/images/cadres/`.
 | 3     | Session PPFS 2024 : AI vs LowCode                            | `PPFS2024-AI_vs_LowCode.PNG`                               |
 | 4     | Session PPFS 2026 (session actuelle)                         | `PPFS2026-l-it-quitte-la-dsi.png`                          |
 
-Les trois premiers cadres rappellent les sessions déjà présentées lors des précédents PPFS. Le 4e cadre est la porte d'entrée vers les slides.
+Les trois premiers cadres rappellent les sessions déjà présentées lors des précédents PPFS et ne sont pas interactifs. Le 4e cadre est la porte d'entrée vers les slides. Les quatre affiches restent entières et proportionnées, avec un cadre en bois visible et une fine marge intérieure.
 
 Attention à la casse et aux accents des noms de fichiers (`.jpeg`, `.jpg`, `.PNG`, « Débloquez ») : ils doivent correspondre exactement aux références dans le code. Si un renommage est nécessaire, mettre à jour toutes les références.
 
-## Slides prévues
+## Slides intégrées et contenu à compléter
 
 Fil rouge : la métaphore de Noël.
 
-| Slide | Titre              | Idée                                                         |
-| ----- | ------------------ | ------------------------------------------------------------ |
-| 1     | Maker, what else ? | Faire sa liste de Noël cette année.                          |
-| 2     | Les avantages      | C'est top pour les makers : le Père Noël ouvre 4 boîtes de cadeaux. |
-| 3     | Les dérives        | D'autres paquets cadeaux, moins jolis, arrivent avec.        |
-| 4     | Gouvernance ?      | Les parents aident à utiliser les cadeaux : accompagnement au parc. |
-| 5     | Gouvernance ?      | Les parents expliquent que le Père Noël n'existe pas.        |
-| 6     | Conclusion         | Remerciements et appel au vote pour la session.              |
+| Slide | Titre | Accroche en place | Reste à préciser |
+| --- | --- | --- | --- |
+| 1 | Maker, what else ? | Qu'est-ce qu'un maker met sur sa liste de Noël ? | Développer l'accroche ; le marqueur actuel ne donne pas de consigne plus précise. |
+| 2 | Les avantages | Le Père Noël ouvre quatre boîtes de cadeaux pour les makers. | Le contenu des quatre boîtes. |
+| 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
+| 4 | Gouvernance ? L'accompagnement | Les parents accompagnent les enfants au parc pour les aider à utiliser leurs cadeaux. | Le lien avec l'accompagnement des makers. |
+| 5 | Gouvernance ? La révélation | Les parents expliquent que le Père Noël n'existe pas. | Le lien avec la gouvernance. |
+| 6 | Conclusion | Remerciements et appel au vote. | Les modalités du vote. |
 
 Le contenu sera affiné au fur et à mesure : ne pas inventer de contenu au-delà de ces idées sans demande explicite. Utiliser des textes provisoires clairement identifiables (ex. `[À compléter]`).
 
@@ -90,7 +90,7 @@ Le contenu sera affiné au fur et à mesure : ne pas inventer de contenu au-del�
 
 La présentation doit rester simple, modulaire et facilement modifiable.
 
-### Arborescence cible
+### Arborescence actuelle
 
 ```
 /
@@ -98,20 +98,18 @@ La présentation doit rester simple, modulaire et facilement modifiable.
 ├── index.html              point d'entrée
 ├── slides/
 │   ├── slide-01.html
-│   ├── slide-02.html
-│   └── ...
+│   └── ...                jusqu'à slide-06.html
 └── assets/
     ├── css/
     │   ├── theme.css       variables de la DA (couleurs, polices)
     │   ├── main.css        styles de index.html
     │   └── slide.css       styles communs aux slides
     ├── js/
-    │   └── ...             scripts (navigation, animations)
-    ├── images/
-    │   ├── cadres/         images des 4 cadres
-    │   └── ...             avatar, atelier, autres visuels
-    ├── fonts/              polices locales
-    └── media/              autres médias éventuels
+    │   ├── lobby-effects.js     effets du carrousel d'ouverture
+    │   └── session-carousel.js  navigation et animations de l'avatar
+    └── images/
+        ├── cadres/         images des 4 cadres
+        └── ...             atelier et autres visuels locaux
 ```
 
 ### index.html
@@ -129,8 +127,8 @@ Point d'entrée de la présentation. Il gère :
 - Une slide = un fichier HTML dans `slides/`, nommé `slide-XX.html` (numérotation sur deux chiffres).
 - Chaque slide contient principalement son propre contenu et peut être modifiée sans toucher à `index.html`.
 - Chaque slide référence les styles communs (`theme.css`, `slide.css`) et peut s'ouvrir seule dans un navigateur.
-- `index.html` affiche les slides via une `<iframe>`. Ne pas utiliser `fetch()` ou `XMLHttpRequest` pour charger les slides : ces appels sont bloqués quand la page est ouverte directement depuis le disque (`file://`).
-- L'ordre des slides est défini à un seul endroit (une liste dans le script de navigation), pour pouvoir ajouter, retirer ou réordonner une slide facilement.
+- `index.html` affiche les slides dans des iframes locales. Entre deux slides, l'iframe de destination est chargée avant le début de la transition ; l'ancienne reste en place jusqu'à la fin et peut être restaurée si la transition est annulée. Ne pas utiliser `fetch()` ou `XMLHttpRequest` pour charger les slides depuis `file://`.
+- L'ordre, les chemins et les titres de navigation des slides sont définis dans `presentationSlides`, dans `assets/js/session-carousel.js`.
 
 ### Ressources
 
@@ -145,7 +143,7 @@ La présentation doit fonctionner entièrement hors ligne, en ouvrant simplement
 - Aucune ressource chargée depuis Internet : pas de CDN, pas de Google Fonts, pas d'images ou de scripts distants.
 - Les images et scripts de la présentation sont stockés dans `assets/`. Les polices système ne nécessitent aucun téléchargement ; toute police ou bibliothèque ajoutée doit être locale.
 - Avant de considérer une modification comme terminée, rechercher toute URL en `http://` ou `https://`. Seuls les liens informatifs et les identifiants d'espace de noms (par exemple `http://www.w3.org/2000/svg`, qui ne déclenche pas de requête) sont tolérés.
-- Pour présenter hors ligne, ouvrir `index.html` directement dans le navigateur en conservant le dossier `assets/` à côté.
+- Pour présenter hors ligne, ouvrir `index.html` directement dans le navigateur en conservant les dossiers `assets/` et `slides/` à côté.
 
 ## Navigation et interactions
 
@@ -155,17 +153,28 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 
 | Touche | Action |
 |--------|--------|
-| Flèche droite, Page suivante (PageDown), Espace | Étape ou slide suivante |
-| Flèche gauche, Page précédente (PageUp) | Étape ou slide précédente, lorsque c'est pertinent |
+| Flèche droite, Page suivante (PageDown), Espace | Ouvrir l'atelier depuis l'accueil, ouvrir la slide 1 depuis l'atelier, puis avancer d'une slide. |
+| Flèche gauche, Page précédente (PageUp) | Revenir à la slide ou à l'écran précédent, ou annuler la transition vers l'avant. |
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
+- Depuis la slide 1, le retour ramène à l'atelier ; depuis l'atelier, il ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
+- Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
 - Ces touches ne doivent jamais faire défiler la page (`preventDefault`).
 - Une animation en cours ne doit pas être déclenchée deux fois par des appuis répétés.
 - Le focus clavier doit rester sur `index.html`, même quand une slide est affichée dans une iframe.
 
 ### Souris
 
-- Les éléments interactifs (bouton de départ, 4e cadre, etc.) doivent pouvoir être activés par clic.
+- Le bouton « Démarrer la session » ouvre l'atelier. Le clic sur le quatrième cadre ouvre la slide 1.
+
+### Animations de transition
+
+- **Atelier → slide 1** : l'avatar fléchit les genoux, bondit et plonge tête la première, bras tendus, dans le cadre 2026. Le cadre ondule à l'impact, puis l'avatar réapparaît de dos au premier plan de la slide 1.
+- **Entre les slides** : dans les deux sens, la bibliothèque `slideTricks` tire une figure au hasard, sans rejouer la dernière figure terminée. L'avatar se replace de dos au premier plan à l'arrivée.
+  - **Roue** : l'avatar sort et revient par la droite. La slide de destination glisse depuis la droite et l'ancienne sort par la gauche.
+  - **Plongeon** : la slide de destination se dévoile en cercle, au point d'impact et au rythme de l'ondulation.
+  - **Portail** : la slide de destination est visible en miniature dans une porte qui se dessine du bas vers le haut à côté de l'avatar. Il la franchit au moment du zoom, jusqu'à ce que la slide remplisse l'écran.
+- **Mouvement réduit** : l'atelier et les slides s'ouvrent sans leurs animations de passage.
 
 ## Méthode de développement
 
@@ -186,6 +195,7 @@ Une modification n'est terminée que si :
 - [ ] les animations existantes fonctionnent toujours comme avant ;
 - [ ] la navigation fonctionne à la souris et au clavier (flèches, PageDown/PageUp), dans les deux sens lorsque c'est prévu ;
 - [ ] les touches ne font pas défiler la page ;
+- [ ] les transitions révèlent la bonne slide dans les deux sens, et le mode mouvement réduit les désactive ;
 - [ ] `index.html` fonctionne ouvert directement depuis le disque, sans connexion Internet ;
 - [ ] aucune ressource distante n'est chargée ;
 - [ ] la console du navigateur ne montre aucune erreur (fichier introuvable, script en erreur) ;
@@ -196,8 +206,10 @@ Une modification n'est terminée que si :
 À réaliser une par une, uniquement sur demande explicite.
 
 1. **[FAIT]** Rendre l'ouverture et l'atelier existants autonomes hors ligne : les fichiers nécessaires sont locaux et l'export Squarespace et ses scripts de suivi ne sont plus chargés.
-2. Structurer le répertoire selon l'arborescence cible pour accueillir les slides.
-3. Remplir les quatre cadres derrière l'avatar avec les images de la section « Les cadres ».
-4. Ajouter le déclenchement de l'animation d'introduction avec la flèche droite.
-5. Implémenter la plongée de l'avatar dans le 4e cadre puis l'affichage de la slide 1.
-6. Préparer les six slides avec leur contenu de départ (à affiner ensuite).
+2. **[FAIT]** Préparer les six pages autonomes `slides/slide-01.html` à `slides/slide-06.html` et `assets/css/slide.css` pour les styles communs.
+3. **[FAIT]** Afficher les quatre visuels locaux sans recadrage ni déformation, avec un cadre en bois apparent et une fine marge intérieure.
+4. **[FAIT]** Déclencher l'entrée dans l'atelier avec Flèche droite, PageDown (télécommande) ou Espace, sans défilement ni relance de l'animation.
+5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
+6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
+7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
+8. **[À FAIRE]** Finaliser les six textes provisoires recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.
