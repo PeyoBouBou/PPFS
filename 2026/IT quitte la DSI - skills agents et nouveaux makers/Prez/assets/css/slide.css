@@ -23,19 +23,19 @@ body.ppfs.slide {
   font-size: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-body.ppfs.wishlist-slide {
+body.ppfs.christmas-slide {
   place-items: stretch;
   padding: 0;
 }
 
-.wishlist-slide .wishlist-hero {
+.christmas-slide .christmas-hero {
   display: grid;
   justify-items: center;
   align-items: start;
   padding: clamp(.75rem, 3vh, 2.25rem) clamp(.65rem, 3vw, 3rem);
 }
 
-.wishlist-hero .slide-content {
+.christmas-hero .slide-content {
   position: relative;
   z-index: 2;
   width: min(100%, 112rem);
@@ -87,7 +87,7 @@ body.ppfs.wishlist-slide {
   .wishlist-chart svg { max-height: 23vh; }
 }
 
-.wishlist-slide .slide-title {
+.christmas-slide .slide-title {
   font-family: var(--fd);
   font-size: clamp(1.4rem, min(4.8vw, 6vh), 4.5rem);
   font-weight: 900;
@@ -97,23 +97,23 @@ body.ppfs.wishlist-slide {
   line-height: 1;
 }
 
-.wishlist-slide .slide-title > span {
+.christmas-slide .slide-title > span {
   display: block;
   width: fit-content;
   margin-inline: auto;
 }
 
-.wishlist-slide .slide-title .noel-texte {
+.christmas-slide .slide-title .noel-texte {
   font-weight: 650;
   letter-spacing: -.03em;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wishlist-slide .slide-title .gt,
-  .wishlist-hero .blob { animation: none; }
+  .christmas-slide .slide-title .gt,
+  .christmas-hero .blob { animation: none; }
 }
 
-.wishlist-slide .wishlist {
+.christmas-slide .christmas-parchment {
   box-sizing: border-box;
   width: min(96%, 54rem);
   margin: 0 auto;
@@ -122,6 +122,66 @@ body.ppfs.wishlist-slide {
   background: url("../images/parchemin.webp") center / 100% 100% no-repeat;
   color: #342016;
   font: 600 clamp(.85rem, min(3.4vh, 3.15vw), 2rem)/1.42 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.gifts-stage {
+  position: relative;
+  width: min(100%, 124svh);
+  margin-inline: auto;
+}
+
+.gifts-scene {
+  overflow: hidden;
+  border-radius: .6rem;
+}
+
+.gifts-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 0;
+  transition: transform .55s ease-in-out;
+}
+
+.gifts-scene.is-zoomed img {
+  transform: translate(calc(50% - 2.5 * var(--gift-x)), calc(66% - 2.5 * var(--gift-y))) scale(2.5);
+}
+
+.gifts-notes {
+  position: absolute;
+  inset: 2% 0 auto;
+  pointer-events: none;
+}
+
+.christmas-slide .gifts-note {
+  width: min(80%, 39rem);
+  padding: clamp(.65rem, 2.6vw, 2rem) clamp(1.4rem, 5vw, 4rem);
+  text-align: center;
+  font-size: clamp(1rem, min(3vw, 3.2vh), 2.25rem);
+}
+
+.gifts-note p { margin: 0; }
+.gifts-note p + p { margin-top: .2em; }
+.gifts-note span { display: inline-block; }
+
+@media (max-width: 640px) {
+  .gifts-notes { position: relative; margin-top: .6rem; }
+  .christmas-slide .gifts-note { width: min(100%, 39rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gifts-note { animation: gifts-note-in .22s ease-out .55s both; }
+  .gifts-note span { animation: wishlist-ink .55s linear .72s both; }
+  .gifts-note p + p span { animation-delay: 1.3s; }
+
+  @keyframes gifts-note-in {
+    from { opacity: 0; transform: translateY(.45em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gifts-scene img { transition: none; }
 }
 
 .wishlist li {
