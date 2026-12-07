@@ -1,7 +1,7 @@
 body { margin: 0; overflow: hidden; }
 body[data-session-view="workshop"] #page { display: none; }
 
-.ppfs .pps-neige{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%)}.pps-gl{position:absolute;left:0;right:0;top:100%;height:34px;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .4s}.pps-gl svg{display:block}.pps-gl .b{animation:pps-gl 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1)}.pps-gl .h{opacity:.26}@keyframes pps-gl{0%,100%{opacity:1}50%{opacity:.45}}
+.pps-gl{position:absolute;left:0;right:0;top:100%;height:34px;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .4s}.pps-gl svg{display:block}.pps-gl .b{animation:pps-gl 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1)}.pps-gl .h{opacity:.26}@keyframes pps-gl{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion: reduce) { .pps-gl .b { animation: none; } }
 #session-garland .pps-gl { top: 0; z-index: 3; }
 

@@ -22,3 +22,329 @@ body.ppfs.slide {
   margin-top: 1rem;
   font-size: clamp(1.25rem, 3vw, 2.5rem);
 }
+
+body.ppfs.christmas-slide {
+  place-items: stretch;
+  padding: 0;
+}
+
+.christmas-slide .christmas-hero {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(.75rem, 3vh, 2.25rem) clamp(.65rem, 3vw, 3rem);
+}
+
+.christmas-hero .slide-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 112rem);
+}
+
+.closing-slide .christmas-hero {
+  min-height: 100svh;
+}
+
+.closing-content {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-self: stretch;
+  justify-items: center;
+}
+
+.closing-logo {
+  align-self: start;
+  width: min(11rem, 28vw, 23svh);
+  height: auto;
+}
+
+.ppfs .closing-content > .closing-message {
+  margin: 0;
+  max-width: 25ch;
+  font: 900 clamp(1.55rem, min(6.5vw, 11svh), 6rem)/1.12 var(--fd);
+  letter-spacing: -.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-message .gt { animation: none; }
+}
+
+.wishlist-slide .slide-content > .wishlist-chart-hint {
+  margin: .4rem 0 0;
+  color: #dbe6ff;
+  text-align: center;
+  font-size: clamp(.8rem, 2vw, 1rem);
+}
+
+.wishlist-charts {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(.25rem, 1vw, 1rem);
+}
+
+.wishlist-chart {
+  flex: 1;
+  min-width: 0;
+  max-width: 48rem;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+
+.wishlist-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(59vh, 33rem);
+}
+
+.wishlist-radar-grid { font-size: 17px; font-weight: 650; fill: #fff; }
+.wishlist-radar-grid polygon, .wishlist-radar-grid line { fill: none; stroke: #bac5d6; stroke-opacity: .62; }
+.wishlist-radar-series { color: var(--radar-color); transform-origin: 50% 50%; }
+.wishlist-radar-series polygon { fill: currentColor; fill-opacity: .24; stroke: currentColor; stroke-width: 3; }
+.wishlist-radar-series circle { fill: var(--deep); stroke: currentColor; stroke-width: 2; }
+.wishlist-radar-series text { fill: #fff; font-size: 14px; font-weight: 700; }
+.ppfs .wishlist-chart figcaption h2 { color: #fff; margin: 0; font-size: clamp(1.25rem, 3vw, 2.15rem); line-height: 1.1; }
+.ppfs .wishlist-chart figcaption p { color: #fff; margin: .2em 0 0; font-size: clamp(.95rem, 2vw, 1.3rem); }
+.ppfs .wishlist-chart-scale { color: #fff; margin: .85rem 0 0; text-align: center; font-size: clamp(.8rem, 1.5vw, 1rem); }
+
+@media (max-width: 640px) {
+  .wishlist-charts { flex-wrap: wrap; }
+  .wishlist-chart { flex: 0 1 min(100%, 28rem); }
+  .wishlist-chart svg { max-height: 23vh; }
+}
+
+.christmas-slide .slide-title {
+  font-family: var(--fd);
+  font-size: clamp(1.4rem, min(4.8vw, 6vh), 4.5rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  text-align: center;
+  margin: 0 0 clamp(.45rem, 2vh, 1.5rem);
+  line-height: 1;
+}
+
+.christmas-slide .slide-title > span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.christmas-slide .slide-title .noel-texte {
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-slide .slide-title .gt,
+  .christmas-hero .blob { animation: none; }
+}
+
+.christmas-slide .christmas-parchment {
+  box-sizing: border-box;
+  width: min(96%, 54rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vh, 4rem) clamp(1.1rem, 5vw, 4.5rem);
+  list-style: none;
+  background: url("../images/parchemin.webp") center / 100% 100% no-repeat;
+  color: #342016;
+  font: 600 clamp(.85rem, min(3.4vh, 3.15vw), 2rem)/1.42 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.gifts-stage, .fireworks-stage {
+  position: relative;
+  width: min(100%, 124svh);
+  margin-inline: auto;
+}
+
+.fireworks-stage {
+  overflow: hidden;
+  border-radius: .6rem;
+}
+
+.fireworks-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fireworks-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.fireworks-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ppfs .fireworks-phrase {
+  grid-area: 1 / 1;
+  width: max-content;
+  max-width: 96%;
+  margin: 0;
+  color: #fff;
+  font: 900 min(var(--firework-font, 8vw), 22svh)/1.06 var(--fd);
+  letter-spacing: -.025em;
+  text-align: center;
+}
+
+.fireworks-line { display: block; white-space: nowrap; }
+
+.fireworks-letter {
+  display: inline-block;
+  color: color-mix(in srgb, var(--violet-l), var(--cyan-l) var(--spark-tint));
+  -webkit-text-stroke: .045em var(--deep);
+  paint-order: stroke fill;
+  text-shadow: 0 .025em .09em var(--deep);
+}
+
+.ppfs .fireworks-phrase.is-measuring {
+  max-width: none;
+  font-size: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fireworks-phrase {
+    animation: firework-rise .64s cubic-bezier(.2,.75,.3,1) both;
+  }
+
+  .fireworks-phrase.follows-burst { animation-delay: .12s; }
+
+  .fireworks-phrase.is-bursting {
+    z-index: 1;
+    animation: none;
+  }
+
+  .is-bursting .fireworks-letter {
+    animation: firework-letter .72s cubic-bezier(.12,.65,.35,1) forwards;
+  }
+
+  @keyframes firework-rise {
+    from { transform: translateY(38svh) scale(.08); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @keyframes firework-letter {
+    to {
+      transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-spin)) scale(.2);
+      color: var(--amber);
+      opacity: 0;
+    }
+  }
+}
+
+.gifts-scene {
+  overflow: hidden;
+  border-radius: .6rem;
+}
+
+.gifts-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 0;
+  transition: transform .55s ease-in-out;
+}
+
+.gifts-scene.is-zoomed img {
+  transform: translate(calc(50% - 2.5 * var(--gift-x)), calc(66% - 2.5 * var(--gift-y))) scale(2.5);
+}
+
+.gifts-notes {
+  position: absolute;
+  inset: 2% 0 auto;
+  pointer-events: none;
+}
+
+.christmas-slide .gifts-note {
+  width: min(80%, 39rem);
+  padding: clamp(.65rem, 2.6vw, 2rem) clamp(1.4rem, 5vw, 4rem);
+  text-align: center;
+  font-size: clamp(1rem, min(3vw, 3.2vh), 2.25rem);
+}
+
+.gifts-note p { margin: 0; }
+.gifts-note p + p { margin-top: .2em; }
+.gifts-note span { display: inline-block; }
+
+@media (max-width: 640px) {
+  .gifts-notes { position: relative; margin-top: .6rem; }
+  .christmas-slide .gifts-note { width: min(100%, 39rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gifts-note { animation: gifts-note-in .22s ease-out .55s both; }
+  .gifts-note span { animation: wishlist-ink .55s linear .72s both; }
+  .gifts-note p + p span { animation-delay: 1.3s; }
+
+  @keyframes gifts-note-in {
+    from { opacity: 0; transform: translateY(.45em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gifts-scene img { transition: none; }
+}
+
+.wishlist li {
+  margin: 0 0 .22em;
+}
+
+.wishlist li > span {
+  position: relative;
+  display: inline-block;
+}
+
+.wishlist li > span::before {
+  content: "–";
+  margin-right: .35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wishlist-pending .wishlist li { opacity: 0; }
+
+  .wishlist-writing .wishlist li > span {
+    animation: wishlist-ink .65s linear calc(var(--line) * .72s) both;
+  }
+
+  .wishlist-writing .wishlist li {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .wishlist-writing .wishlist li::after {
+    content: "";
+    position: absolute;
+    bottom: .24em;
+    width: 3.4em;
+    aspect-ratio: 907 / 852;
+    background: url("../images/plume_ecrire.png") center / contain no-repeat;
+    pointer-events: none;
+    animation: wishlist-quill .65s linear calc(var(--line) * .72s) both;
+  }
+
+  @keyframes wishlist-ink {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes wishlist-quill {
+    0% { left: 0; opacity: 0; }
+    5%, 95% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+}

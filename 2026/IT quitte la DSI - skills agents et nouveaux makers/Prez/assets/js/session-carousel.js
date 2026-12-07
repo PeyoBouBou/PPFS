@@ -189,7 +189,7 @@
     var headAngle = pose === "bench" ? mix(2, -7, ease(t)) : pose === "observe" ? -2 + Math.sin(t * Math.PI) * 2 : pose === "wait" ? -2 : pose === "strain" ? 8 + strainLoad * 4 : pose === "pull" || pose === "stuck" ? 8 : 2;
     if (pose === "coast") headAngle = mix(8, -2, release);
     var turn = pose === "observe" ? 1 : pose === "coast" ? release : 0;
-    if (pose === "turn") turn = 1 - ease(t);
+    if (pose === "turn" || pose === "farewell") turn = 1 - ease(t);
     else if (pose === "wait") turn = ease(clamp(t * timing.wait / timing.turn, 0, 1));
     else if (pose === "turn-back") turn = ease(t);
     if (context && context.facing === "back") turn = 1;
@@ -197,6 +197,8 @@
     var backHand = [53, 74];
     var frontElbow = [23, 67];
     var backElbow = [58, 65];
+    var waveLift = 0;
+    var wave = 0;
     if (pose === "walk") {
       frontHand = [29 + swing * 10, 76 - Math.cos(steps) * walkingStrength * 2];
       backHand = [53 - swing * 10, 74 + Math.cos(steps) * walkingStrength * 2];
@@ -223,6 +225,11 @@
       backHand = [mix(80, 53, release), mix(66, 74, release)];
       frontElbow = [mix(54.5, 23, release), mix(66, 67, release)];
       backElbow = [mix(64.5, 58, release), mix(61, 65, release)];
+    } else if (pose === "farewell") {
+      waveLift = ease(clamp((context.farewellTime - 400) / 520,0,1));
+      wave = Math.sin(Math.max(0,context.farewellTime - 920) * 2 * Math.PI / 840);
+      frontElbow = [mix(23,18,waveLift),mix(67,55,waveLift)];
+      frontHand = [mix(29,14 + 6 * wave,waveLift),mix(76,35 + 2 * wave * wave,waveLift)];
     }
     var upperLift = pose === "walk" ? renderWalkingFeet(distanceWalked, walkingStrength, context && context.ground ? {x:context.ground.x * (context.mirror ? -1 : 1), y:context.ground.y} : null) : renderStandingFeet(pose, t, context);
     rig["upper-body"].setAttribute("transform", "translate(0 " + (-upperLift) + ")");
@@ -241,7 +248,7 @@
     var benchTurn = pose === "bench" ? ease(clamp(t / .4, 0, 1)) : 0;
     if (pose === "bench") headScale *= .16 + .84 * Math.abs(Math.cos(Math.PI * benchTurn));
     var headTransform = "translate(" + (-6 * strainLoad) + " " + (2 * strainLoad) + ") translate(40 0) scale(" + headScale + " 1) translate(-40 0) rotate(" + headAngle + " 40 44)";
-    var profileFacing = !backFacing && pose !== "observe" && (pose !== "bench" || benchTurn < .5);
+    var profileFacing = !backFacing && pose !== "observe" && pose !== "farewell" && (pose !== "bench" || benchTurn < .5);
     rig.body.setAttribute("transform", bodyTransform);
     rig["body-back"].setAttribute("transform", bodyTransform);
     rig.head.setAttribute("transform", headTransform);
@@ -264,6 +271,7 @@
     rig["effort-lines"].setAttribute("opacity", String(strainLoad * .85));
     setArm("front", pose === "strain" ? shoulderPoint(29, bodyLean) : [29, 56], frontElbow, frontHand);
     setArm("back", pose === "strain" ? shoulderPoint(49, bodyLean) : [49, 56], backElbow, backHand);
+    if (waveLift > .8) rig["hand-front"].setAttribute("transform","translate("+frontHand.join(" ")+") rotate("+(wave * 24)+")");
     if (pose === "bench") {
       var rest = ease(t);
       var point = function (a,b) { return [mix(a[0],b[0],rest),mix(a[1],b[1],rest)]; };
@@ -281,9 +289,10 @@
     var resting = pose === "bench" ? "bench" : "";
     if (mascot.dataset.rest !== resting) mascot.dataset.rest = resting;
     ["front","back"].forEach(function (side) {
+      var openPalm = resting === "bench" || (side === "front" && waveLift > .8);
       Array.from(rig["hand-"+side].children).forEach(function (part) {
         var palm=part.classList.contains("bench-palm");
-        part.style.display=resting==="bench"?(palm?"inline":"none"):(palm?"none":"");
+        part.style.display=openPalm?(palm?"inline":"none"):(palm?"none":"");
       });
     });
     if (!context && root.dataset.phase !== pose) root.dataset.phase = pose;
@@ -426,7 +435,9 @@
   }
   function paused() {
     if (sessionView === "workshop") return true;
-    if (sessionView === "slide") return !slideTransition || !slideTransition.ready || document.hidden;
+    if (sessionView === "slide") {
+      return document.hidden || (slideTransition ? !slideTransition.ready : !isFarewellSlide() || motion.matches);
+    }
     if (sessionView === "entering" || sessionView === "diving") return document.hidden;
     return (manualPause && !manualNavigation) || panelFocused || document.hidden;
   }
@@ -442,6 +453,9 @@
     } else if (sessionView === "slide" && slideTransition && slideTransition.ready) {
       slideTransition.elapsed += delta;
       renderSlideTransition();
+    } else if (sessionView === "slide" && isFarewellSlide()) {
+      farewellElapsed += delta;
+      renderFarewell();
     } else if (sessionView === "lobby") {
       advance(delta);
       renderScene();
@@ -549,6 +563,11 @@
       } else if (sessionView === "slide" && slideTransition && slideTransition.ready && motion.matches) {
         stopClock();
         finishSlideTransition(true);
+      } else if (sessionView === "slide" && isFarewellSlide()) {
+        stopClock();
+        farewellElapsed = Math.max(farewellElapsed,920);
+        renderFarewell();
+        startClock();
       }
       return;
     }
@@ -576,11 +595,11 @@
   var slideFrame = slideStage.querySelector(".session-slide-page");
   var slideEffect = document.getElementById("session-slide-effect");
   var presentationSlides = [
-    ["slides/slide-01.html","Maker, what else ?"],
-    ["slides/slide-02.html","Les avantages"],
-    ["slides/slide-03.html","Les dérives"],
-    ["slides/slide-04.html","Gouvernance ? - L'accompagnement"],
-    ["slides/slide-05.html","Gouvernance ? - La révélation"],
+    ["slides/slide-01.html","Les Maker font leur liste au Père Noël."],
+    ["slides/slide-02.html","Livraison de cadeaux du Père Noël","gifts"],
+    ["slides/slide-03.html","Mais tous les cadeaux ne sont pas parfaits","gifts"],
+    ["slides/slide-04.html","Gouverner c’est aider à utiliser","gifts"],
+    ["slides/slide-05.html","Le Père Noël n’existe pas","fireworks"],
     ["slides/slide-06.html","Conclusion"]
   ];
   var slideTricks = [
@@ -591,6 +610,7 @@
   var lastSlideTrick = null;
   var slideIndex = 0;
   var slideTransition = null;
+  var farewellElapsed = 0;
   var dive = null;
   var doorLeaf = document.getElementById("entry-door-leaf");
   var doorFrame = document.getElementById("entry-door-frame");
@@ -1034,6 +1054,16 @@
     var actor = slideActorPosition();
     renderActorFrame(frameActor(actor.x-32*actor.scale,actor.y+40*actor.scale,"observe",0,{scale:actor.scale}));
   }
+  function isFarewellSlide() {
+    return !slideTransition && slideIndex === presentationSlides.length - 1;
+  }
+  function renderFarewell() {
+    var actor = slideActorPosition();
+    var time = motion.matches ? 920 : farewellElapsed;
+    renderActorFrame(frameActor(actor.x-32*actor.scale,actor.y+40*actor.scale,"farewell",clamp(time/650,0,1),{
+      scale:actor.scale,farewellTime:time
+    }));
+  }
   function slideTitle(index) {
     return "Slide " + (index+1) + " : " + presentationSlides[index][1];
   }
@@ -1041,6 +1071,18 @@
     var title = slideTitle(slideIndex);
     slideStage.setAttribute("aria-label",title);
     entryStatus.textContent = title + " (" + (slideIndex+1) + "/" + presentationSlides.length + ")";
+    startWishlist();
+  }
+  function startWishlist() {
+    sendWishlistCommand("ppfs:show-wishlist");
+  }
+  function sendWishlistCommand(command) {
+    if (slideIndex === 0) sendSlideCommand(command);
+  }
+  function sendSlideCommand(command) {
+    if (sessionView !== "slide" || slideTransition) return;
+    // Local file iframes have opaque origins; the messages carry only navigation commands.
+    slideFrame.contentWindow.postMessage(command,"*");
   }
   function drawSlideEffect(x,y,scale,opacity) {
     slideEffect.style.setProperty("--effect-x",x+"px");
@@ -1139,16 +1181,19 @@
       slideFrame = candidate.frame;
       slideIndex = candidate.index;
       if (candidate.trick) lastSlideTrick = candidate.trick;
-      announceSlide();
     } else {
       candidate.frame.remove();
     }
     slideTransition = null;
+    if (advance) announceSlide();
     delete slideStage.dataset.trick;
     slideEffect.style.removeProperty("--effect-opacity");
     mascot.style.opacity = "";
     mascot.style.clipPath = "";
-    positionSlideActor();
+    if (isFarewellSlide()) {
+      farewellElapsed = 0;
+      renderFarewell();
+    } else positionSlideActor();
   }
   function renderSlideTransition() {
     var trick = slideTransition.trick;
@@ -1159,6 +1204,7 @@
   }
   function requestPresentationSlide(index) {
     if (slideTransition || index < 0 || index >= presentationSlides.length) return;
+    if (isFarewellSlide()) stopClock();
     var nextFrame = document.createElement("iframe");
     nextFrame.className = slideFrame.className;
     nextFrame.tabIndex = -1;
@@ -1199,6 +1245,7 @@
     entryScene.setAttribute("aria-busy","true");
     entryScene.focus({preventScroll:true});
     slideFrame.title = slideTitle(0);
+    slideFrame.addEventListener("load",startWishlist,{once:true});
     slideFrame.src = presentationSlides[0][0];
     if (motion.matches) { showFirstSlide(); return; }
     dive = {elapsed:0};
@@ -1255,8 +1302,9 @@
           stopClock();
           finishSlideTransition(false);
         }
-      } else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
-      else returnToWorkshop();
+      } else if (presentationSlides[slideIndex][2]) sendSlideCommand("ppfs:slide-back");
+      else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
+      else sendWishlistCommand("ppfs:wishlist-back");
     } else if (sessionView === "diving") returnToWorkshop();
     else if (sessionView === "workshop" || sessionView === "entering") returnToLobby();
     else if (current > 0) {
@@ -1269,6 +1317,20 @@
   }
   entryButton.addEventListener("click", beginWorkshopEntry);
   fourthFrame.addEventListener("click", beginFrameDive);
+  slideStage.addEventListener("click",function () {
+    if (presentationSlides[slideIndex][2] === "fireworks") sendSlideCommand("ppfs:slide-next");
+    else sendWishlistCommand("ppfs:wishlist-click");
+  });
+  window.addEventListener("message",function (event) {
+    if (sessionView !== "slide" || slideTransition || event.source !== slideFrame.contentWindow) return;
+    if (slideIndex === 0) {
+      if (event.data === "ppfs:wishlist-before") returnToWorkshop();
+      else if (event.data === "ppfs:wishlist-after") requestPresentationSlide(1);
+    } else if (presentationSlides[slideIndex][2]) {
+      if (event.data === "ppfs:slide-before") requestPresentationSlide(slideIndex-1);
+      else if (event.data === "ppfs:slide-after") requestPresentationSlide(slideIndex+1);
+    }
+  });
   document.addEventListener("keydown", function (event) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
     var back = event.key === "ArrowLeft" || event.key === "PageUp";
@@ -1283,7 +1345,11 @@
     if (back) goBack();
     else if (sessionView === "lobby") beginWorkshopEntry();
     else if (sessionView === "workshop") beginFrameDive();
-    else if (sessionView === "slide") requestPresentationSlide(slideIndex+1);
+    else if (sessionView === "slide") {
+      if (slideIndex === 0) sendWishlistCommand("ppfs:wishlist-next");
+      else if (presentationSlides[slideIndex][2]) sendSlideCommand("ppfs:slide-next");
+      else requestPresentationSlide(slideIndex+1);
+    }
   });
   addEventListener("resize", function () {
     if (!entry) return;
@@ -1291,6 +1357,7 @@
       entry.width = document.documentElement.clientWidth;
       entry.height = innerHeight;
       if (slideTransition && slideTransition.ready) renderSlideTransition();
+      else if (isFarewellSlide()) renderFarewell();
       else positionSlideActor();
       return;
     }

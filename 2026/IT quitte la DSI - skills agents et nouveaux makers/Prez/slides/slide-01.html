@@ -3,15 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maker, what else ? | PPFS 2026</title>
+  <title>Les Maker font leur liste au Père Noël | PPFS 2026</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
   <link rel="stylesheet" href="../assets/css/slide.css">
+  <link rel="stylesheet" href="../assets/css/noel.css">
+  <script src="../assets/js/lobby-effects.js" defer></script>
+  <script src="../assets/js/slide-wishlist.js" defer></script>
 </head>
-<body class="ppfs slide">
-  <main class="slide-content">
-    <h1 class="slide-title">Maker, what else ?</h1>
-    <p>Cette année, qu’est-ce qu’un maker met sur sa liste de Noël ?</p>
-    <p>[À compléter]</p>
+<body class="ppfs slide christmas-slide wishlist-slide">
+  <main class="hero christmas-hero" id="ppfs-top" aria-labelledby="wishlist-title">
+    <canvas class="hexnet" aria-hidden="true"></canvas>
+    <div class="fx" aria-hidden="true">
+      <div class="blob b-v" style="width:620px;height:620px;left:-220px;bottom:-260px;opacity:.45"></div>
+      <div class="blob b-c" style="width:520px;height:520px;right:-180px;top:-200px;animation-delay:-9s;opacity:.35"></div>
+      <div class="grain"></div>
+    </div>
+    <div class="slide-content">
+    <h1 class="slide-title" id="wishlist-title"><span class="gt">Les Maker font leur liste</span> <span class="noel-texte">au Père Noël</span></h1>
+    <ul class="christmas-parchment wishlist">
+      <li style="--line:0"><span>Stockage de mes données</span></li>
+      <li style="--line:1"><span>Je peux donner ça à mes collègues</span></li>
+      <li style="--line:2"><span>Ne paye rien</span></li>
+      <li style="--line:3"><span>Connecté aux données de tous les jours</span></li>
+      <li style="--line:4"><span>Ne pas être bloqué</span></li>
+      <li style="--line:5"><span>Se concentre sur MES processus métier</span></li>
+      <li style="--line:6"><span>Accessible de mon téléphone et de partout</span></li>
+      <li style="--line:7"><span>Personne m’embête</span></li>
+      <li style="--line:8"><span>Simple à utiliser</span></li>
+      <li style="--line:9"><span>Qu’est-ce que je veux ?</span></li>
+    </ul>
+    <p class="wishlist-chart-hint" hidden>Cliquez ou appuyez sur → pour afficher les graphiques.</p>
+    <section class="wishlist-comparison" aria-label="Progression d’Excel au Low code puis à l’IA" hidden>
+      <div class="wishlist-charts"></div>
+      <p class="wishlist-chart-scale">Échelle de 1 (faible) à 10 (excellent) · évaluation qualitative</p>
+    </section>
+    <template id="wishlist-chart-template">
+      <figure class="wishlist-chart">
+        <svg viewBox="0 0 480 312" role="img">
+          <g class="wishlist-radar-grid"></g>
+          <g class="wishlist-radar-series"></g>
+        </svg>
+        <figcaption aria-live="polite">
+          <h2></h2>
+          <p></p>
+        </figcaption>
+      </figure>
+    </template>
+    </div>
   </main>
 </body>
 </html>

@@ -100,6 +100,7 @@
 .ppfs .hero canvas.hexnet{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.9;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 42%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 42%,#000 72%)}
 .ppfs .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(0,180,220,.16),transparent 62%)}
 .ppfs .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--deep))}
+.ppfs .pps-neige{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%)}
 .ppfs .hero .wrap{width:100%;max-width:1400px}
 .ppfs .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center}
 .ppfs .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
@@ -126,7 +127,7 @@
 .ppfs .orbit .core::before{content:"";position:absolute;inset:-16%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,180,220,.30) 0%,rgba(90,70,220,.20) 55%,rgba(120,40,200,0) 100%)}
 .ppfs .orbit .core::after{content:"";position:absolute;left:18%;right:18%;bottom:-4%;height:18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(120,40,200,.55),rgba(120,40,200,0))}
 .ppfs .orbit .core .fl{display:grid;width:86%;animation:ppfs-hover 7s ease-in-out infinite;will-change:transform}
-.ppfs .orbit .core .fl>svg{grid-area:1/1;width:100%;height:auto}@keyframes ppfs-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}@keyframes ppfs-breath{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.ppfs .orbit .core .fl>:is(svg,img){grid-area:1/1;width:100%;height:auto}@keyframes ppfs-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}@keyframes ppfs-breath{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
 .ppfs .orbit .spin{position:absolute;inset:0;animation:ppfs-spin 60s linear infinite}
 .ppfs .orbit:hover .spin,.ppfs .orbit:hover .sat>div{animation-play-state:paused}@keyframes ppfs-spin{to{transform:rotate(360deg)}}
 .ppfs .orbit .sat{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;transform:rotate(var(--a)) translateX(var(--rad)) rotate(calc(-1 * var(--a)))}@supports (width:1cqw){.ppfs .orbit{container-type:inline-size}
