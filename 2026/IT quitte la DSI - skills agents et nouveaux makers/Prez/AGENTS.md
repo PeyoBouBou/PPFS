@@ -75,7 +75,7 @@ Fil rouge : la métaphore de Noël.
 | 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
 | 4 | Gouverner c’est aider à utiliser | Quatre cadeaux illustrent la vision plateforme, la formation et l’accompagnement, le coût des usages et le BYO-AI. | Aucun texte provisoire. |
 | 5 | Le Père Noël n’existe pas | Cinq phrases sur la gouvernance montent au centre, restent lisibles, puis leurs lettres se dispersent en feu d’artifice. | Aucun texte provisoire. |
-| 6 | Conclusion | Remerciements et appel au vote. | Les modalités du vote. |
+| 6 | Aucun titre affiché | Logo PPFS centré en haut et message de remerciement invitant à donner un retour sur la session. | Aucun texte provisoire. |
 
 Le contenu sera affiné au fur et à mesure : ne pas inventer de contenu au-delà de ces idées sans demande explicite. Utiliser des textes provisoires clairement identifiables (ex. `[À compléter]`).
 
@@ -107,13 +107,14 @@ La présentation doit rester simple, modulaire et facilement modifiable.
     │   ├── slide.css       styles communs aux slides
     │   └── noel.css        accent de Noël réutilisable
     ├── js/
-    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1, 2, 4 et 5
+    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1, 2 et 4 à 6
     │   ├── slide-wishlist.js   écriture animée de la liste de Noël
     │   ├── slide-gifts.js      zooms et parchemins des quatre cadeaux
     │   ├── slide-fireworks.js  apparition et dispersion des phrases
     │   └── session-carousel.js  navigation et animations de l'avatar
     └── images/
         ├── cadres/         images des 4 cadres
+        ├── ppfs-logo.svg   symbole PPFS partagé par l'ouverture et la conclusion
         └── ...             atelier et autres visuels locaux
 ```
 
@@ -220,4 +221,4 @@ Une modification n'est terminée que si :
 5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
 6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
 7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
-8. **[À FAIRE]** Finaliser les textes provisoires des slides 3 et 6 recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.
+8. **[À FAIRE]** Finaliser le contenu de la slide 3 recensé dans « Slides intégrées et contenu à compléter ».
