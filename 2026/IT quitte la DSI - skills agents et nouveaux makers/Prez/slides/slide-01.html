@@ -32,6 +32,23 @@
       <li style="--line:8"><span>Simple à utiliser</span></li>
       <li style="--line:9"><span>Qu’est-ce que je veux ?</span></li>
     </ul>
+    <p class="wishlist-chart-hint" hidden>Cliquez ou appuyez sur → pour afficher les graphiques.</p>
+    <section class="wishlist-comparison" aria-label="Progression d’Excel au Low code puis à l’IA" hidden>
+      <div class="wishlist-charts"></div>
+      <p class="wishlist-chart-scale">Échelle de 1 (faible) à 10 (excellent) · évaluation qualitative</p>
+    </section>
+    <template id="wishlist-chart-template">
+      <figure class="wishlist-chart">
+        <svg viewBox="0 0 480 312" role="img">
+          <g class="wishlist-radar-grid"></g>
+          <g class="wishlist-radar-series"></g>
+        </svg>
+        <figcaption aria-live="polite">
+          <h2></h2>
+          <p></p>
+        </figcaption>
+      </figure>
+    </template>
     </div>
   </main>
 </body>

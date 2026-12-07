@@ -1044,10 +1044,12 @@
     startWishlist();
   }
   function startWishlist() {
-    if (sessionView === "slide" && slideIndex === 0) {
-      // Local file iframes have opaque origins; this message carries no data.
-      slideFrame.contentWindow.postMessage("ppfs:show-wishlist","*");
-    }
+    sendWishlistCommand("ppfs:show-wishlist");
+  }
+  function sendWishlistCommand(command) {
+    if (sessionView !== "slide" || slideIndex !== 0 || slideTransition) return;
+    // Local file iframes have opaque origins; the messages carry only navigation commands.
+    slideFrame.contentWindow.postMessage(command,"*");
   }
   function drawSlideEffect(x,y,scale,opacity) {
     slideEffect.style.setProperty("--effect-x",x+"px");
@@ -1146,11 +1148,11 @@
       slideFrame = candidate.frame;
       slideIndex = candidate.index;
       if (candidate.trick) lastSlideTrick = candidate.trick;
-      announceSlide();
     } else {
       candidate.frame.remove();
     }
     slideTransition = null;
+    if (advance) announceSlide();
     delete slideStage.dataset.trick;
     slideEffect.style.removeProperty("--effect-opacity");
     mascot.style.opacity = "";
@@ -1264,7 +1266,7 @@
           finishSlideTransition(false);
         }
       } else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
-      else returnToWorkshop();
+      else sendWishlistCommand("ppfs:wishlist-back");
     } else if (sessionView === "diving") returnToWorkshop();
     else if (sessionView === "workshop" || sessionView === "entering") returnToLobby();
     else if (current > 0) {
@@ -1277,6 +1279,14 @@
   }
   entryButton.addEventListener("click", beginWorkshopEntry);
   fourthFrame.addEventListener("click", beginFrameDive);
+  slideStage.addEventListener("click",function () {
+    sendWishlistCommand("ppfs:wishlist-click");
+  });
+  window.addEventListener("message",function (event) {
+    if (sessionView !== "slide" || slideIndex !== 0 || slideTransition || event.source !== slideFrame.contentWindow) return;
+    if (event.data === "ppfs:wishlist-before") returnToWorkshop();
+    else if (event.data === "ppfs:wishlist-after") requestPresentationSlide(1);
+  });
   document.addEventListener("keydown", function (event) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
     var back = event.key === "ArrowLeft" || event.key === "PageUp";
@@ -1291,7 +1301,10 @@
     if (back) goBack();
     else if (sessionView === "lobby") beginWorkshopEntry();
     else if (sessionView === "workshop") beginFrameDive();
-    else if (sessionView === "slide") requestPresentationSlide(slideIndex+1);
+    else if (sessionView === "slide") {
+      if (slideIndex === 0) sendWishlistCommand("ppfs:wishlist-next");
+      else requestPresentationSlide(slideIndex+1);
+    }
   });
   addEventListener("resize", function () {
     if (!entry) return;

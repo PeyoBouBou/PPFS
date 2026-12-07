@@ -38,6 +38,53 @@ body.ppfs.wishlist-slide {
 .wishlist-hero .slide-content {
   position: relative;
   z-index: 2;
+  width: min(100%, 112rem);
+}
+
+.wishlist-slide .slide-content > .wishlist-chart-hint {
+  margin: .4rem 0 0;
+  color: #dbe6ff;
+  text-align: center;
+  font-size: clamp(.8rem, 2vw, 1rem);
+}
+
+.wishlist-charts {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(.25rem, 1vw, 1rem);
+}
+
+.wishlist-chart {
+  flex: 1;
+  min-width: 0;
+  max-width: 48rem;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+
+.wishlist-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(59vh, 33rem);
+}
+
+.wishlist-radar-grid { font-size: 17px; font-weight: 650; fill: #fff; }
+.wishlist-radar-grid polygon, .wishlist-radar-grid line { fill: none; stroke: #bac5d6; stroke-opacity: .62; }
+.wishlist-radar-series { color: var(--radar-color); transform-origin: 50% 50%; }
+.wishlist-radar-series polygon { fill: currentColor; fill-opacity: .24; stroke: currentColor; stroke-width: 3; }
+.wishlist-radar-series circle { fill: var(--deep); stroke: currentColor; stroke-width: 2; }
+.wishlist-radar-series text { fill: #fff; font-size: 14px; font-weight: 700; }
+.ppfs .wishlist-chart figcaption h2 { color: #fff; margin: 0; font-size: clamp(1.25rem, 3vw, 2.15rem); line-height: 1.1; }
+.ppfs .wishlist-chart figcaption p { color: #fff; margin: .2em 0 0; font-size: clamp(.95rem, 2vw, 1.3rem); }
+.ppfs .wishlist-chart-scale { color: #fff; margin: .85rem 0 0; text-align: center; font-size: clamp(.8rem, 1.5vw, 1rem); }
+
+@media (max-width: 640px) {
+  .wishlist-charts { flex-wrap: wrap; }
+  .wishlist-chart { flex: 0 1 min(100%, 28rem); }
+  .wishlist-chart svg { max-height: 23vh; }
 }
 
 .wishlist-slide .slide-title {

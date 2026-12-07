@@ -70,7 +70,7 @@ Fil rouge : la métaphore de Noël.
 
 | Slide | Titre | Accroche en place | Reste à préciser |
 | --- | --- | --- | --- |
-| 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, sur le même fond PPFS à flocons que l'ouverture. | Aucun texte provisoire. |
+| 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, puis trois radars se succèdent : Excel, Low code et IA. | Aucun texte provisoire. |
 | 2 | Les avantages | Le Père Noël ouvre quatre boîtes de cadeaux pour les makers. | Le contenu des quatre boîtes. |
 | 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
 | 4 | Gouvernance ? L'accompagnement | Les parents accompagnent les enfants au parc pour les aider à utiliser leurs cadeaux. | Le lien avec l'accompagnement des makers. |
@@ -160,7 +160,8 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 | Flèche gauche, Page précédente (PageUp) | Revenir à la slide ou à l'écran précédent, ou annuler la transition vers l'avant. |
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
-- Depuis la slide 1, le retour ramène à l'atelier ; depuis l'atelier, il ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
+- Sur la slide 1, une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
+- Depuis l'atelier, le retour ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
 - Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
 - Ces touches ne doivent jamais faire défiler la page (`preventDefault`).
 - Une animation en cours ne doit pas être déclenchée deux fois par des appuis répétés.
