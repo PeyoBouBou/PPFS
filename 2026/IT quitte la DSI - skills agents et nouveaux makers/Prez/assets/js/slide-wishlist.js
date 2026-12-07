@@ -69,6 +69,10 @@
   }
   async function step(direction, allowExit) {
     if (busy) return;
+    if (direction > 0 && !started) {
+      startWishlist();
+      return;
+    }
     var next = index+direction;
     if (next < -1 || next >= charts.length) {
       if (embedded && allowExit) window.parent.postMessage(next < -1 ? "ppfs:wishlist-before" : "ppfs:wishlist-after","*");
@@ -106,19 +110,28 @@
     if (index === -1) hint.hidden = false;
   }
   function startWriting() {
-    if (started) return;
-    started = true;
-    body.classList.remove("wishlist-pending");
+    body.classList.remove("wishlist-unrolling");
     body.classList.add("wishlist-writing");
     if (motion.matches) finishWriting();
   }
+  function startWishlist() {
+    started = true;
+    wishlist.hidden = false;
+    if (motion.matches) startWriting();
+    else body.classList.add("wishlist-unrolling");
+  }
+  wishlist.addEventListener("animationend",function (event) {
+    if (event.target === wishlist && event.animationName === "wishlist-unroll") startWriting();
+  });
   wishlist.querySelector("li:last-child > span").addEventListener("animationend",function (event) {
     if (event.animationName === "wishlist-ink") finishWriting();
   });
-  motion.addEventListener("change",function () { if (started && motion.matches) finishWriting(); });
+  motion.addEventListener("change",function () {
+    if (!started || !motion.matches) return;
+    if (body.classList.contains("wishlist-unrolling")) startWriting();
+    else finishWriting();
+  });
   drawGrid(template.content.querySelector(".wishlist-radar-grid"));
-  if (embedded) body.classList.add("wishlist-pending");
-  else startWriting();
 
   document.addEventListener("click",function () { if (!embedded) step(1,false); });
   document.addEventListener("keydown",function (event) {
@@ -130,8 +143,7 @@
   });
   window.addEventListener("message", function (event) {
     if (!embedded || event.source !== window.parent) return;
-    if (event.data === "ppfs:show-wishlist") startWriting();
-    else if (event.data === "ppfs:wishlist-next") step(1,true);
+    if (event.data === "ppfs:wishlist-next") step(1,true);
     else if (event.data === "ppfs:wishlist-back") step(-1,true);
     else if (event.data === "ppfs:wishlist-click") step(1,false);
   });
