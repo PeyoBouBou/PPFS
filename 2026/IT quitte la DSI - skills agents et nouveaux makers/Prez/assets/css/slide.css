@@ -1,0 +1,24 @@
+body.ppfs.slide {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background: var(--deep);
+}
+
+.ppfs .slide-content {
+  width: min(100%, 72rem);
+}
+
+.ppfs .slide-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.ppfs .slide-content > p {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+}

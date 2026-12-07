@@ -426,7 +426,8 @@
   }
   function paused() {
     if (sessionView === "workshop") return true;
-    if (sessionView === "entering") return document.hidden;
+    if (sessionView === "slide") return !slideTransition || !slideTransition.ready || document.hidden;
+    if (sessionView === "entering" || sessionView === "diving") return document.hidden;
     return (manualPause && !manualNavigation) || panelFocused || document.hidden;
   }
   function tick(now) {
@@ -435,6 +436,12 @@
     if (sessionView === "entering") {
       entry.elapsed += delta;
       renderEntryFrame();
+    } else if (sessionView === "diving") {
+      dive.elapsed += delta;
+      renderFrameDive();
+    } else if (sessionView === "slide" && slideTransition && slideTransition.ready) {
+      slideTransition.elapsed += delta;
+      renderSlideTransition();
     } else if (sessionView === "lobby") {
       advance(delta);
       renderScene();
@@ -449,6 +456,8 @@
       cancelAnimationFrame(frame);
       frame = 0;
       if (sessionView === "entering") entry.elapsed += Math.max(0, now - lastTime);
+      else if (sessionView === "diving") dive.elapsed += Math.max(0, now - lastTime);
+      else if (sessionView === "slide" && slideTransition) slideTransition.elapsed += Math.max(0, now - lastTime);
       else if (sessionView === "lobby") advance(Math.max(0, now - lastTime));
     }
     lastTime = now;
@@ -461,6 +470,8 @@
   function syncPlayback() {
     stopClock();
     if (sessionView === "entering") renderEntryFrame();
+    else if (sessionView === "diving") renderFrameDive();
+    else if (sessionView === "slide" && slideTransition && slideTransition.ready) renderSlideTransition();
     else if (sessionView === "lobby") renderScene();
     startClock();
   }
@@ -532,6 +543,12 @@
       if (sessionView === "entering" && motion.matches) {
         stopClock();
         finishWorkshopEntry();
+      } else if (sessionView === "diving" && motion.matches) {
+        stopClock();
+        showFirstSlide();
+      } else if (sessionView === "slide" && slideTransition && slideTransition.ready && motion.matches) {
+        stopClock();
+        finishSlideTransition(true);
       }
       return;
     }
@@ -547,11 +564,34 @@
   var sessionView = "lobby";
   var entryButton = document.getElementById("session-start-button");
   var entryScene = document.getElementById("session-entry-scene");
+  var workshopLabel = entryScene.getAttribute("aria-label");
   var entryCamera = document.getElementById("session-entry-camera");
   var entryBackdrop = document.getElementById("entry-backdrop");
   var roomPortal = document.getElementById("entry-room-portal");
   var workshop = document.getElementById("maker-workshop");
   var roomActors = document.getElementById("maker-room-actors");
+  var fourthFrame = document.getElementById("maker-frame-4");
+  var frameMat = fourthFrame.querySelector(".maker-frame-mat");
+  var slideStage = document.getElementById("session-slide-stage");
+  var slideFrame = slideStage.querySelector(".session-slide-page");
+  var slideEffect = document.getElementById("session-slide-effect");
+  var presentationSlides = [
+    ["slides/slide-01.html","Maker, what else ?"],
+    ["slides/slide-02.html","Les avantages"],
+    ["slides/slide-03.html","Les dérives"],
+    ["slides/slide-04.html","Gouvernance ? - L'accompagnement"],
+    ["slides/slide-05.html","Gouvernance ? - La révélation"],
+    ["slides/slide-06.html","Conclusion"]
+  ];
+  var slideTricks = [
+    {name:"cartwheel",duration:1000,draw:drawCartwheel},
+    {name:"dive",duration:1150,draw:drawSlideDive},
+    {name:"portal",duration:1900,draw:drawSlidePortal}
+  ];
+  var lastSlideTrick = null;
+  var slideIndex = 0;
+  var slideTransition = null;
+  var dive = null;
   var doorLeaf = document.getElementById("entry-door-leaf");
   var doorFrame = document.getElementById("entry-door-frame");
   var doorShadow = document.getElementById("entry-door-shadow");
@@ -857,6 +897,7 @@
   }
   function finishWorkshopEntry() {
     if (!entry) return;
+    var arrived = sessionView === "entering";
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
     roomActors.appendChild(mascot);
     entry.anchor = entry.roomPoints[3];
@@ -871,8 +912,11 @@
     entryScene.setAttribute("aria-busy","false");
     setSessionView("workshop");
     sceneObserver.disconnect();
-    entryStatus.textContent = "Vous êtes dans l'atelier du maker.";
-    document.getElementById("maker-workshop-title").focus({preventScroll:true});
+    if (arrived) {
+      fourthFrame.disabled = false;
+      entryStatus.textContent = "Vous êtes dans l'atelier du maker. Ouvrez le quatrième cadre pour commencer.";
+      document.getElementById("maker-workshop-title").focus({preventScroll:true});
+    }
   }
   function beginWorkshopEntry() {
     if (sessionView !== "lobby") return;
@@ -891,6 +935,8 @@
       startX: actorBox.left,
       width: document.documentElement.clientWidth,
       height: innerHeight,
+      lobbyScroll: {left:scrollX,top:scrollY,behavior:"instant"},
+      lobbyElements: [],
       arms: {front:captureArm("front"),back:captureArm("back")},
       bodyMatrix: captureMatrix(rig.body),
       backMatrix: captureMatrix(rig["body-back"])
@@ -908,7 +954,10 @@
     mascot.style.transform = "translate3d("+entry.startX+"px,"+(floor-80)+"px,0)";
     layoutEntryWorld();
     Array.from(document.body.children).forEach(function (element) {
-      if (element !== entryScene && element !== entryError) element.inert = true;
+      if (element !== entryScene && element !== entryError && !element.inert) {
+        element.inert = true;
+        entry.lobbyElements.push(element);
+      }
     });
     entryStatus.textContent = "Entrée dans l'atelier du maker.";
     entryScene.focus({preventScroll:true});
@@ -916,9 +965,335 @@
     renderEntryFrame();
     startClock();
   }
+  function measureFrameDive() {
+    var screen = {x:0,y:0,width:entry.width,height:entry.height};
+    placeRoom(screen, {scale:1,x:0,y:0});
+    var box = frameMat.getBoundingClientRect();
+    dive.center = {x:box.left+box.width/2,y:box.top+box.height/2};
+    var zoom = Math.max(screen.width/frameMat.offsetWidth,screen.height/frameMat.offsetHeight) / entry.art.scale * 1.12;
+    dive.camera = sceneCamera(zoom,dive.center.x,dive.center.y,screen.width/2,screen.height/2);
+  }
+  function renderDiveActor(x,y,scale,angle,crouch,reach) {
+    renderActorFrame(frameActor(x-32*scale,y+40*scale,"observe",0,{scale:scale}));
+    mascot.style.transform = "translate3d("+x+"px,"+y+"px,0) rotate("+angle+"rad) scale("+scale+") translate(-32px,-40px)";
+    rig["upper-body"].setAttribute("transform","translate(0 "+(10*crouch)+")");
+    drawLeg("front",34,77+10*crouch,lastFeet.front,crouch);
+    drawLeg("back",44,77+10*crouch,lastFeet.back,crouch);
+    setArm("front",[29,56],[mix(23-6*crouch,27,reach),mix(67,35,reach)],[mix(29-12*crouch,37,reach),mix(76,12,reach)]);
+    setArm("back",[49,56],[mix(58+6*crouch,53,reach),mix(65,35,reach)],[mix(53+12*crouch,43,reach),mix(74,12,reach)]);
+  }
+  function renderFrameDive() {
+    var turnDuration = 320;
+    var prepDuration = 380;
+    var flightDuration = 720;
+    var rippleDuration = 560;
+    var start = entry.roomPoints[3];
+    var scale = entry.workshopScale;
+    if (dive.elapsed < turnDuration) {
+      renderActorFrame(frameActor(start.x-32*scale,start.y,"turn-back",dive.elapsed/turnDuration,{scale:scale}));
+      return;
+    }
+    var y = start.y-40*scale;
+    var prep = (dive.elapsed-turnDuration)/prepDuration;
+    if (prep < 1) {
+      var push = ease(clamp((prep-.64)/.36,0,1));
+      var crouch = ease(clamp(prep/.64,0,1))*(1-push);
+      renderDiveActor(start.x,y,scale,0,crouch,push);
+      return;
+    }
+    var airTime = dive.elapsed-turnDuration-prepDuration;
+    var flight = clamp(airTime/flightDuration,0,1);
+    var impact = clamp((airTime-flightDuration)/rippleDuration,0,1);
+    if (impact === 1) { showFirstSlide(); return; }
+    var target = dive.center;
+    var apex = {x:mix(start.x,target.x,.45),y:Math.min(y,target.y)-entry.height*.38};
+    var from = {x:mix(start.x,apex.x,flight),y:mix(y,apex.y,flight)};
+    var to = {x:mix(apex.x,target.x,flight),y:mix(apex.y,target.y,flight)};
+    var angle = Math.atan2(to.x-from.x,from.y-to.y)*ease(clamp(flight/.3,0,1));
+    var actorScale = mix(scale,entry.art.scale*.82,flight);
+    var submerged = ease(clamp(impact/.42,0,1));
+    // Lead with the hands; after contact, the portal swallows the body from the fingertips down.
+    var offset = (66*submerged-30*flight*flight)*actorScale;
+    var x = mix(from.x,to.x,flight)+Math.sin(angle)*offset;
+    y = mix(from.y,to.y,flight)-Math.cos(angle)*offset;
+    roomActors.style.zIndex = "8";
+    renderDiveActor(x,y,actorScale,angle,0,1);
+    if (impact > 0) {
+      mascot.style.clipPath = "inset(" + (110*submerged) + "% -30% -12%)";
+      frameMat.style.setProperty("--splash-scale",String(.1+2.4*impact));
+      frameMat.style.setProperty("--splash-opacity",String(Math.min(1,impact*12)*(1-impact)));
+      var camera = cameraMix({scale:1,x:0,y:0},dive.camera,ease(clamp((impact-.26)/.74,0,1)));
+      placeRoom({x:0,y:0,width:entry.width,height:entry.height},camera);
+    }
+  }
+  function slideActorPosition() {
+    var scale = Math.min(2.5,entry.height*.19/80,entry.width*.21/64);
+    return {x:entry.width-48*scale,y:entry.height-8-40*scale,scale:scale};
+  }
+  function positionSlideActor() {
+    var actor = slideActorPosition();
+    renderActorFrame(frameActor(actor.x-32*actor.scale,actor.y+40*actor.scale,"observe",0,{scale:actor.scale}));
+  }
+  function slideTitle(index) {
+    return "Slide " + (index+1) + " : " + presentationSlides[index][1];
+  }
+  function announceSlide() {
+    var title = slideTitle(slideIndex);
+    slideStage.setAttribute("aria-label",title);
+    entryStatus.textContent = title + " (" + (slideIndex+1) + "/" + presentationSlides.length + ")";
+  }
+  function drawSlideEffect(x,y,scale,opacity) {
+    slideEffect.style.setProperty("--effect-x",x+"px");
+    slideEffect.style.setProperty("--effect-y",y+"px");
+    slideEffect.style.setProperty("--effect-scale",String(scale));
+    slideEffect.style.setProperty("--effect-opacity",String(opacity));
+  }
+  function drawCartwheel(actor,t) {
+    var exit = clamp(t/.5,0,1);
+    var enter = ease(clamp((t-.58)/.42,0,1));
+    var outside = entry.width+75*actor.scale;
+    var spread = Math.sin(Math.PI*exit);
+    var x = mix(actor.x,outside,t < .5 ? ease(exit) : 1-enter);
+    var glide = ease(clamp((t-.16)/.68,0,1));
+    slideFrame.style.transform = "translateX("+(-100*glide)+"%)";
+    slideTransition.frame.style.transform = "translateX("+(100*(1-glide))+"%)";
+    renderDiveActor(x,actor.y-14*actor.scale*spread,actor.scale,2*Math.PI*ease(exit),0,0);
+    setArm("front",[29,56],[23-6*spread,67-18*spread],[29-18*spread,76-37*spread]);
+    setArm("back",[49,56],[58+6*spread,65-18*spread],[53+18*spread,74-35*spread]);
+    rig["leg-front"].setAttribute("transform","rotate("+42*spread+" 34 77)");
+    rig["leg-back"].setAttribute("transform","rotate("+(-42*spread)+" 44 77)");
+  }
+  function drawSlideDive(actor,t) {
+    var surfaceX = entry.width*.52;
+    var surfaceY = entry.height*.61;
+    var flight = clamp((t-.12)/.47,0,1);
+    var splash = clamp((t-.58)/.36,0,1);
+    var emerge = ease(clamp((t-.72)/.28,0,1));
+    var radius = Math.hypot(Math.max(surfaceX,entry.width-surfaceX),Math.max(surfaceY,entry.height-surfaceY));
+    slideTransition.frame.style.clipPath = "circle("+ (radius*ease(splash)) +"px at "+surfaceX+"px "+surfaceY+"px)";
+    if (t < .68) {
+      var scale = mix(actor.scale,actor.scale*.42,flight);
+      var angle = -Math.PI*.84*flight;
+      var x = mix(actor.x,surfaceX,flight)-Math.sin(angle)*20*scale;
+      var y = mix(actor.y,surfaceY,flight)-entry.height*.27*Math.sin(Math.PI*flight)+Math.cos(angle)*20*scale*flight;
+      renderDiveActor(x,y,scale,angle,Math.sin(Math.PI*clamp(t/.15,0,1)),ease(clamp(flight*3,0,1)));
+      mascot.style.clipPath = "inset("+ (110*ease(clamp((t-.58)/.1,0,1))) +"% -30% -12%)";
+    } else {
+      mascot.style.clipPath = "";
+      positionSlideActor();
+      mascot.style.opacity = String(emerge);
+    }
+    drawSlideEffect(surfaceX,surfaceY,.2+2*splash,Math.min(1,splash*7)*(1-splash));
+  }
+  function drawSlidePortal(actor,t) {
+    var width = entry.width;
+    var height = entry.height;
+    var doorX = actor.x-Math.min(width*.32,160+35*actor.scale);
+    var floor = actor.y+40*actor.scale;
+    var doorScale = .42;
+    var doorWidth = Math.min(width*.26,height*.24);
+    var doorY = floor-height*doorScale/2;
+    var rise = ease(clamp(t/.3,0,1));
+    var walk = clamp((t-.3)/.28,0,1);
+    var passage = ease(clamp((t-.51)/.13,0,1));
+    var zoom = ease(clamp((t-.54)/.34,0,1));
+    var arrive = ease(clamp((t-.85)/.15,0,1));
+    var scale = mix(doorScale,1,zoom);
+    var centerX = mix(doorX,width/2,zoom);
+    var centerY = mix(doorY,height/2,zoom);
+    var openingWidth = mix(doorWidth,width,zoom);
+    var openingHeight = height*scale*rise;
+    var openingBottom = centerY+height*scale/2;
+    var inset = Math.max(0,(width-openingWidth/scale)/2);
+
+    // Crop the real destination iframe so the miniature and fullscreen slide use the same content.
+    slideTransition.frame.style.clipPath = "inset("+(height*(1-rise))+"px "+inset+"px 0)";
+    slideTransition.frame.style.transform = "translate("+ (centerX-width/2) +"px,"+ (centerY-height/2) +"px) scale("+scale+")";
+    slideFrame.style.transformOrigin = doorX+"px "+doorY+"px";
+    slideFrame.style.transform = "translate("+ (centerX-doorX) +"px,"+ (centerY-doorY) +"px) scale("+ (scale/doorScale) +")";
+    drawSlideEffect(centerX-openingWidth/2,openingBottom-openingHeight,1,rise*(1-zoom));
+    slideEffect.style.setProperty("--portal-width",openingWidth+"px");
+    slideEffect.style.setProperty("--portal-height",openingHeight+"px");
+
+    if (t < .3 || t >= .85) {
+      positionSlideActor();
+    } else {
+      var actorScale = actor.scale*mix(1,.48,passage);
+      var distance = (actor.x-doorX)*walk;
+      renderActorFrame(frameActor(actor.x-distance-32*actorScale,floor,"walk",walk,{
+        scale:actorScale,distance:distance/actorScale,strength:.85*Math.sin(Math.PI*walk),mirror:true
+      }));
+    }
+    mascot.style.opacity = String(t < .85 ? 1-passage : arrive);
+  }
+  function finishSlideTransition(advance) {
+    var candidate = slideTransition;
+    slideFrame.style.removeProperty("transform");
+    slideFrame.style.removeProperty("transform-origin");
+    candidate.frame.style.removeProperty("transform");
+    candidate.frame.style.removeProperty("clip-path");
+    if (advance) {
+      candidate.frame.hidden = false;
+      candidate.frame.removeAttribute("aria-hidden");
+      slideFrame.remove();
+      slideFrame = candidate.frame;
+      slideIndex = candidate.index;
+      if (candidate.trick) lastSlideTrick = candidate.trick;
+      announceSlide();
+    } else {
+      candidate.frame.remove();
+    }
+    slideTransition = null;
+    delete slideStage.dataset.trick;
+    slideEffect.style.removeProperty("--effect-opacity");
+    mascot.style.opacity = "";
+    mascot.style.clipPath = "";
+    positionSlideActor();
+  }
+  function renderSlideTransition() {
+    var trick = slideTransition.trick;
+    var t = clamp(slideTransition.elapsed/trick.duration,0,1);
+    if (t === 1) { finishSlideTransition(true); return; }
+    trick.draw(slideActorPosition(),t);
+    slideTransition.frame.hidden = false;
+  }
+  function requestPresentationSlide(index) {
+    if (slideTransition || index < 0 || index >= presentationSlides.length) return;
+    var nextFrame = document.createElement("iframe");
+    nextFrame.className = slideFrame.className;
+    nextFrame.tabIndex = -1;
+    nextFrame.title = slideTitle(index);
+    nextFrame.hidden = true;
+    nextFrame.setAttribute("aria-hidden","true");
+    var candidate = {frame:nextFrame,index:index,elapsed:0,ready:false,trick:null};
+    slideTransition = candidate;
+    nextFrame.addEventListener("load",function () {
+      if (slideTransition !== candidate) return;
+      if (motion.matches) { finishSlideTransition(true); return; }
+      var choices = slideTricks.filter(function (trick) { return trick !== lastSlideTrick; });
+      candidate.trick = choices[Math.floor(Math.random()*choices.length)];
+      candidate.ready = true;
+      slideStage.dataset.trick = candidate.trick.name;
+      startClock();
+    },{once:true});
+    nextFrame.src = presentationSlides[index][0];
+    slideStage.prepend(nextFrame);
+  }
+  function showFirstSlide() {
+    slideIndex = 0;
+    slideStage.hidden = false;
+    slideStage.appendChild(mascot);
+    mascot.style.clipPath = "";
+    positionSlideActor();
+    roomPortal.hidden = true;
+    entryScene.removeAttribute("aria-busy");
+    entryScene.setAttribute("aria-label","Présentation");
+    setSessionView("slide");
+    slideStage.focus({preventScroll:true});
+    announceSlide();
+  }
+  function beginFrameDive() {
+    if (sessionView !== "workshop") return;
+    setSessionView("diving");
+    fourthFrame.disabled = true;
+    entryScene.setAttribute("aria-busy","true");
+    entryScene.focus({preventScroll:true});
+    slideFrame.title = slideTitle(0);
+    slideFrame.src = presentationSlides[0][0];
+    if (motion.matches) { showFirstSlide(); return; }
+    dive = {elapsed:0};
+    measureFrameDive();
+    renderFrameDive();
+    startClock();
+  }
+  function returnToWorkshop() {
+    stopClock();
+    dive = null;
+    mascot.style.clipPath = "";
+    frameMat.style.removeProperty("--splash-scale");
+    frameMat.style.removeProperty("--splash-opacity");
+    roomPortal.hidden = false;
+    slideStage.hidden = true;
+    slideFrame.removeAttribute("src");
+    entryScene.setAttribute("aria-label",workshopLabel);
+    finishWorkshopEntry();
+    fourthFrame.disabled = false;
+    entryStatus.textContent = "Retour dans l'atelier du maker.";
+    fourthFrame.focus({preventScroll:true});
+  }
+  function returnToLobby() {
+    stopClock();
+    var lobbyScroll = entry.lobbyScroll;
+    mascot.style.removeProperty("z-index");
+    lane.appendChild(mascot);
+    document.body.appendChild(lane);
+    entry.lobbyElements.forEach(function (element) { element.inert = false; });
+    entry = null;
+    fourthFrame.disabled = true;
+    entryScene.hidden = true;
+    entryCamera.hidden = true;
+    entryScene.removeAttribute("aria-busy");
+    delete entryScene.dataset.phase;
+    entryStatus.textContent = "";
+    entryButton.hidden = false;
+    entryButton.disabled = false;
+    setSessionView("lobby");
+    queuedTarget = null;
+    mascotX = 8;
+    commitSlide(current,true);
+    measureScene();
+    sceneObserver.observe(root);
+    sceneObserver.observe(lane);
+    window.scrollTo(lobbyScroll);
+    entryButton.focus({preventScroll:true});
+    startClock();
+  }
+  function goBack() {
+    if (sessionView === "slide") {
+      if (slideTransition) {
+        if (slideTransition.index > slideIndex) {
+          stopClock();
+          finishSlideTransition(false);
+        }
+      } else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
+      else returnToWorkshop();
+    } else if (sessionView === "diving") returnToWorkshop();
+    else if (sessionView === "workshop" || sessionView === "entering") returnToLobby();
+    else if (current > 0) {
+      stopClock();
+      queuedTarget = null;
+      commitSlide(current-1,true);
+      renderScene();
+      startClock();
+    }
+  }
   entryButton.addEventListener("click", beginWorkshopEntry);
+  fourthFrame.addEventListener("click", beginFrameDive);
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    var back = event.key === "ArrowLeft" || event.key === "PageUp";
+    if (!back && event.key !== "ArrowRight" && event.key !== "PageDown" && event.key !== " ") return;
+    var target = event.target;
+    if (target instanceof HTMLElement && (
+      target.isContentEditable || target.closest("input, textarea, select") ||
+      (event.key === " " && target !== entryButton && target !== fourthFrame && target.closest("button, a[href]"))
+    )) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (back) goBack();
+    else if (sessionView === "lobby") beginWorkshopEntry();
+    else if (sessionView === "workshop") beginFrameDive();
+    else if (sessionView === "slide") requestPresentationSlide(slideIndex+1);
+  });
   addEventListener("resize", function () {
     if (!entry) return;
+    if (sessionView === "slide") {
+      entry.width = document.documentElement.clientWidth;
+      entry.height = innerHeight;
+      if (slideTransition && slideTransition.ready) renderSlideTransition();
+      else positionSlideActor();
+      return;
+    }
     var oldWidth = entry.width;
     var phase = entryPhaseAt(entry.elapsed);
     var fraction = phase.duration ? phase.time/phase.duration : 0;
@@ -927,6 +1302,7 @@
     entry.startX *= entry.width/oldWidth;
     layoutEntryWorld();
     if (sessionView === "workshop") { finishWorkshopEntry(); return; }
+    if (sessionView === "diving") { measureFrameDive(); renderFrameDive(); return; }
     if (sessionView === "entering") {
       var next = entry.phases.find(function (item) {return item.name===phase.name;});
       entry.elapsed = next.start + fraction*next.duration;

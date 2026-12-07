@@ -43,11 +43,11 @@ Chaque étape avance avec la flèche droite (ou un clic sur l'élément indiqué
 | #    | Étape                                                        | Statut                                                       |
 | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | Carrousel d'ouverture animé par l'avatar : titre et intervenants, remerciements aux sponsors, puis self check-in (QR code de l'Amphi C001). | [EXISTE] |
-| 2    | Au clic sur le bouton ou interaction clavier : zoom sur l'avatar, qui entre dans une porte menant à un atelier. | [EXISTE], sauf le déclenchement par la flèche droite [À FAIRE] |
+| 2    | Au clic sur « Démarrer la session », ou avec Flèche droite, PageDown ou Espace : zoom sur l'avatar, qui franchit la porte de l'atelier. | [EXISTE] |
 | 3    | Dans l'atelier, l'avatar fait le tour de l'établi et s'accoude sur l'établi l'air pensif. | [EXISTE]                                                     |
-| 4    | Quatre cadres sont affichés en fond, derrière l'avatar (voir « Les cadres »). | [EXISTE] pour l'affichage, contenu des cadres [À FAIRE]      |
-| 5    | Flèche droite ou clic sur le 4e cadre : l'avatar plonge dans le 4e cadre (titre de la session 2026), puis la slide 1 s'affiche. | [À FAIRE]                                                    |
-| 6    | Slides 1 à 6 : l'avatar est visible de dos, au premier plan, et regarde le contenu de la slide affichée. | [À FAIRE]                                                    |
+| 4    | Quatre cadres affichent les visuels des sessions derrière l'avatar (voir « Les cadres »). | [EXISTE] |
+| 5    | Flèche droite, PageDown, Espace ou clic sur le 4e cadre : l'avatar plonge dans le cadre 2026, puis la slide 1 s'affiche. | [EXISTE] |
+| 6    | Slides 1 à 6 : l'avatar réalise une figure entre deux slides, puis se replace de dos au premier plan. | [EXISTE] |
 
 ## Les cadres
 
@@ -145,7 +145,7 @@ La présentation doit fonctionner entièrement hors ligne, en ouvrant simplement
 - Aucune ressource chargée depuis Internet : pas de CDN, pas de Google Fonts, pas d'images ou de scripts distants.
 - Les images et scripts de la présentation sont stockés dans `assets/`. Les polices système ne nécessitent aucun téléchargement ; toute police ou bibliothèque ajoutée doit être locale.
 - Avant de considérer une modification comme terminée, rechercher toute URL en `http://` ou `https://`. Seuls les liens informatifs et les identifiants d'espace de noms (par exemple `http://www.w3.org/2000/svg`, qui ne déclenche pas de requête) sont tolérés.
-- Pour présenter hors ligne, ouvrir `index.html` directement dans le navigateur en conservant le dossier `assets/` à côté.
+- Pour présenter hors ligne, ouvrir `index.html` directement dans le navigateur en conservant les dossiers `assets/` et `slides/` à côté.
 
 ## Navigation et interactions
 
@@ -159,6 +159,9 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 | Flèche gauche, Page précédente (PageUp) | Étape ou slide précédente, lorsque c'est pertinent |
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
+- Depuis la slide 1, le retour ramène à l'atelier ; depuis l'atelier, il ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. La dernière slide ne boucle pas vers la première.
+- Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
+- Entre deux slides, dans les deux sens, l'avatar tire au hasard une figure dans la bibliothèque (`slideTricks`). Roue : l'avatar sort et revient par la droite, tandis que la nouvelle slide glisse depuis la droite. Plongeon : la slide se révèle en cercle au point d'impact. Portail : une porte se révèle du bas vers le haut à côté de l'avatar, qui la franchit pendant le zoom vers la slide de destination. Une figure n'est pas rejouée deux fois de suite. En mode mouvement réduit, les slides s'enchaînent sans figure.
 - Ces touches ne doivent jamais faire défiler la page (`preventDefault`).
 - Une animation en cours ne doit pas être déclenchée deux fois par des appuis répétés.
 - Le focus clavier doit rester sur `index.html`, même quand une slide est affichée dans une iframe.
@@ -196,8 +199,9 @@ Une modification n'est terminée que si :
 À réaliser une par une, uniquement sur demande explicite.
 
 1. **[FAIT]** Rendre l'ouverture et l'atelier existants autonomes hors ligne : les fichiers nécessaires sont locaux et l'export Squarespace et ses scripts de suivi ne sont plus chargés.
-2. Structurer le répertoire selon l'arborescence cible pour accueillir les slides.
-3. Remplir les quatre cadres derrière l'avatar avec les images de la section « Les cadres ».
-4. Ajouter le déclenchement de l'animation d'introduction avec la flèche droite.
-5. Implémenter la plongée de l'avatar dans le 4e cadre puis l'affichage de la slide 1.
-6. Préparer les six slides avec leur contenu de départ (à affiner ensuite).
+2. **[FAIT]** Préparer les six pages autonomes `slides/slide-01.html` à `slides/slide-06.html` et `assets/css/slide.css` pour les styles communs.
+3. **[FAIT]** Afficher les quatre visuels locaux sans recadrage ni déformation, avec un cadre en bois apparent et une fine marge intérieure.
+4. **[FAIT]** Déclencher l'entrée dans l'atelier avec Flèche droite, PageDown (télécommande) ou Espace, sans défilement ni relance de l'animation.
+5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
+6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
+7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
