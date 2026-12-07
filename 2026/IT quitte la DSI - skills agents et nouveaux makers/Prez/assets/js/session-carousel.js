@@ -577,9 +577,9 @@
   var slideEffect = document.getElementById("session-slide-effect");
   var presentationSlides = [
     ["slides/slide-01.html","Les Maker font leur liste au Père Noël."],
-    ["slides/slide-02.html","Livraison de cadeaux du Père Noël"],
+    ["slides/slide-02.html","Livraison de cadeaux du Père Noël","gifts"],
     ["slides/slide-03.html","Les dérives"],
-    ["slides/slide-04.html","Gouvernance ? - L'accompagnement"],
+    ["slides/slide-04.html","Gouverner c’est aider à utiliser","gifts"],
     ["slides/slide-05.html","Gouvernance ? - La révélation"],
     ["slides/slide-06.html","Conclusion"]
   ];
@@ -1268,7 +1268,7 @@
           stopClock();
           finishSlideTransition(false);
         }
-      } else if (slideIndex === 1) sendSlideCommand("ppfs:slide-back");
+      } else if (presentationSlides[slideIndex][2] === "gifts") sendSlideCommand("ppfs:slide-back");
       else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
       else sendWishlistCommand("ppfs:wishlist-back");
     } else if (sessionView === "diving") returnToWorkshop();
@@ -1291,9 +1291,9 @@
     if (slideIndex === 0) {
       if (event.data === "ppfs:wishlist-before") returnToWorkshop();
       else if (event.data === "ppfs:wishlist-after") requestPresentationSlide(1);
-    } else if (slideIndex === 1) {
-      if (event.data === "ppfs:slide-before") requestPresentationSlide(0);
-      else if (event.data === "ppfs:slide-after") requestPresentationSlide(2);
+    } else if (presentationSlides[slideIndex][2] === "gifts") {
+      if (event.data === "ppfs:slide-before") requestPresentationSlide(slideIndex-1);
+      else if (event.data === "ppfs:slide-after") requestPresentationSlide(slideIndex+1);
     }
   });
   document.addEventListener("keydown", function (event) {
@@ -1312,7 +1312,7 @@
     else if (sessionView === "workshop") beginFrameDive();
     else if (sessionView === "slide") {
       if (slideIndex === 0) sendWishlistCommand("ppfs:wishlist-next");
-      else if (slideIndex === 1) sendSlideCommand("ppfs:slide-next");
+      else if (presentationSlides[slideIndex][2] === "gifts") sendSlideCommand("ppfs:slide-next");
       else requestPresentationSlide(slideIndex+1);
     }
   });

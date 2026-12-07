@@ -73,7 +73,7 @@ Fil rouge : la métaphore de Noël.
 | 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, puis trois radars se succèdent : Excel, Low code et IA. | Aucun texte provisoire. |
 | 2 | Livraison de cadeaux du Père Noël | Quatre zooms successifs révèlent les avantages et les limites sur un parchemin, puis une conclusion s’affiche. | Aucun texte provisoire. |
 | 3 | Les dérives | Des paquets moins réjouissants arrivent avec les cadeaux. | Le contenu de ces paquets. |
-| 4 | Gouvernance ? L'accompagnement | Les parents accompagnent les enfants au parc pour les aider à utiliser leurs cadeaux. | Le lien avec l'accompagnement des makers. |
+| 4 | Gouverner c’est aider à utiliser | Quatre cadeaux illustrent la vision plateforme, la formation et l’accompagnement, le coût des usages et le BYO-AI. | Aucun texte provisoire. |
 | 5 | Gouvernance ? La révélation | Les parents expliquent que le Père Noël n'existe pas. | Le lien avec la gouvernance. |
 | 6 | Conclusion | Remerciements et appel au vote. | Les modalités du vote. |
 
@@ -107,7 +107,7 @@ La présentation doit rester simple, modulaire et facilement modifiable.
     │   ├── slide.css       styles communs aux slides
     │   └── noel.css        accent de Noël réutilisable
     ├── js/
-    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1 et 2
+    │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1, 2 et 4
     │   ├── slide-wishlist.js   écriture animée de la liste de Noël
     │   ├── slide-gifts.js      zooms et parchemins des quatre cadeaux
     │   └── session-carousel.js  navigation et animations de l'avatar
@@ -162,7 +162,7 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
 - Sur la slide 1, une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
-- Sur la slide 2, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide 3. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide 1.
+- Sur les slides 2 et 4, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide suivante. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide précédente.
 - Depuis l'atelier, le retour ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
 - Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
 - Ces touches ne doivent jamais faire défiler la page (`preventDefault`).
@@ -218,4 +218,4 @@ Une modification n'est terminée que si :
 5. **[FAIT]** L'avatar prend son élan et plonge dans le 4e cadre, bras tendus comme à la piscine. Le cadre ondule à l'impact, puis la slide 1 s'affiche dans une iframe locale, avec l'avatar de dos au premier plan. En mode mouvement réduit, afficher la slide sans transition.
 6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
 7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
-8. **[À FAIRE]** Finaliser les textes provisoires des slides 3 à 6 recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.
+8. **[À FAIRE]** Finaliser les textes provisoires des slides 3, 5 et 6 recensés dans « Slides intégrées et contenu à compléter », sans inventer le contenu ni les modalités du vote.
