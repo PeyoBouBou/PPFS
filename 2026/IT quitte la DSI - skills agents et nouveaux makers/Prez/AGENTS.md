@@ -40,11 +40,13 @@ Les éléments marqués **[EXISTE]** dans le déroulé ci-dessous sont implémen
 
 Le carrousel d'ouverture défile automatiquement. Les autres étapes avancent au clavier ou à la télécommande, ou par clic lorsqu'un bouton est indiqué.
 
+Pendant la marche du carrousel, l’avatar peut s’arrêter brièvement à un point aléatoire, saluer le public, puis reprendre au même endroit. Le salut ne se déclenche ni pendant la traction ni en mode mouvement réduit.
+
 | #    | Étape                                                        | Statut                                                       |
 | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | Carrousel d'ouverture animé par l'avatar : titre et intervenants, remerciements aux sponsors, puis self check-in (QR code de l'Amphi C001). | [EXISTE] |
 | 2    | Au clic sur « Démarrer la session », ou avec Flèche droite, PageDown ou Espace : zoom sur l'avatar, qui franchit la porte de l'atelier. | [EXISTE] |
-| 3    | Dans l'atelier, l'avatar fait le tour de l'établi et s'accoude sur l'établi l'air pensif. | [EXISTE]                                                     |
+| 3    | Dans l'atelier, l'avatar part du milieu, suit l'allée au sol à gauche de l'établi, puis passe derrière et s'y accoude l'air pensif. | [EXISTE] |
 | 4    | Quatre cadres affichent les visuels des sessions derrière l'avatar (voir « Les cadres »). | [EXISTE] |
 | 5    | Flèche droite, PageDown, Espace ou clic sur le 4e cadre : l'avatar plonge dans le cadre 2026, puis la slide 1 s'affiche. | [EXISTE] |
 | 6    | Slides 1 à 6 : l'avatar réalise une figure entre deux slides, puis se replace de dos au premier plan. | [EXISTE] |
@@ -163,7 +165,7 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 | Flèche gauche, Page précédente (PageUp) | Revenir à la slide ou à l'écran précédent, ou annuler la transition vers l'avant. |
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
-- Sur la slide 1, une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
+- Sur la slide 1, le premier clic ou la première touche d'avance déroule le parchemin, puis la plume écrit la liste. Une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
 - Sur les slides 2 à 4, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide suivante. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide précédente.
 - Sur la slide 5, chaque phrase monte du bas en grossissant et reste affichée sur deux lignes. Au clic ou à la touche d’avance, ses lettres se dispersent tandis que la phrase suivante monte derrière elles. Le dernier feu d’artifice précède le passage à la slide 6. Le retour remonte les phrases jusqu’à l’image seule, puis revient à la slide 4. En mouvement réduit, les phrases se remplacent sans animation.
 - Depuis l'atelier, le retour ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
@@ -178,6 +180,7 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 
 ### Animations de transition
 
+- **Entrée dans l’atelier** : l’avatar reste devant le montant de la porte durant la traversée, puis passe dans le décor de l’atelier une fois entièrement dans l’ouverture.
 - **Atelier → slide 1** : l'avatar fléchit les genoux, bondit et plonge tête la première, bras tendus, dans le cadre 2026. Le cadre ondule à l'impact, puis l'avatar réapparaît de dos au premier plan de la slide 1.
 - **Entre les slides** : dans les deux sens, la bibliothèque `slideTricks` tire une figure au hasard, sans rejouer la dernière figure terminée. L'avatar se replace de dos au premier plan à l'arrivée.
   - **Roue** : l'avatar sort et revient par la droite. La slide de destination glisse depuis la droite et l'ancienne sort par la gauche.

@@ -314,7 +314,23 @@ body.ppfs.christmas-slide {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wishlist-pending .wishlist li { opacity: 0; }
+  .wishlist-unrolling .wishlist {
+    position: relative;
+    animation: wishlist-unroll .9s ease-in-out both;
+  }
+
+  .wishlist-unrolling .wishlist li { visibility: hidden; }
+
+  .wishlist-unrolling .wishlist::after {
+    content: "";
+    position: absolute;
+    inset-inline: 5%;
+    height: clamp(.45rem, 2vh, 1.2rem);
+    border-radius: 50%;
+    background: linear-gradient(#8a4e24, #f5cd88 42%, #ac6631);
+    transform: translateY(-100%);
+    animation: wishlist-roll-edge .9s ease-in-out both;
+  }
 
   .wishlist-writing .wishlist li > span {
     animation: wishlist-ink .65s linear calc(var(--line) * .72s) both;
@@ -335,6 +351,17 @@ body.ppfs.christmas-slide {
     background: url("../images/plume_ecrire.png") center / contain no-repeat;
     pointer-events: none;
     animation: wishlist-quill .65s linear calc(var(--line) * .72s) both;
+  }
+
+  @keyframes wishlist-unroll {
+    from { clip-path: inset(0 0 94% 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes wishlist-roll-edge {
+    from { top: 6%; opacity: 1; }
+    82% { opacity: 1; }
+    to { top: 100%; opacity: 0; }
   }
 
   @keyframes wishlist-ink {

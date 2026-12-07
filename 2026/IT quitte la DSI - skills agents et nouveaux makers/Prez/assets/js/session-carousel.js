@@ -46,6 +46,9 @@
   var panelFocused = false;
   var mascotX = 8;
   var cycleStartX = 8;
+  var lobbyGreetingDuration = 1740;
+  var lobbyGreetingCue = null;
+  var lobbyGreetingElapsed = null;
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
   function mix(a, b, amount) { return a + (b - a) * amount; }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -148,7 +151,7 @@
     return lastWalkLift;
   }
   function renderStandingFeet(pose, t, context) {
-    var settleTime = context ? context.settleTime : motion.matches ? 280 : mode === "manual" ? manualElapsed : pose === "grab" ? t * timing.grab : pose === "observe" ? t * (timing.observe - timing.turn) : 280;
+    var settleTime = context ? context.settleTime : motion.matches ? 280 : mode === "manual" ? manualElapsed : pose === "grab" ? t * timing.grab : pose === "observe" ? t * (timing.observe - timing.turn) : pose === "greeting" ? t : 280;
     var first = lastFeet.front.lift >= lastFeet.back.lift ? "front" : "back";
     var remaining = 1 - ease(clamp(settleTime / 280, 0, 1));
     var lift = lastWalkLift * remaining;
@@ -199,6 +202,7 @@
     var backElbow = [58, 65];
     var waveLift = 0;
     var wave = 0;
+    var greetingTurn = pose === "greeting" ? ease(clamp(t / 280,0,1)) * (1 - ease(clamp((t - 1430) / 310,0,1))) : 0;
     if (pose === "walk") {
       frontHand = [29 + swing * 10, 76 - Math.cos(steps) * walkingStrength * 2];
       backHand = [53 - swing * 10, 74 + Math.cos(steps) * walkingStrength * 2];
@@ -225,9 +229,14 @@
       backHand = [mix(80, 53, release), mix(66, 74, release)];
       frontElbow = [mix(54.5, 23, release), mix(66, 67, release)];
       backElbow = [mix(64.5, 58, release), mix(61, 65, release)];
-    } else if (pose === "farewell") {
-      waveLift = ease(clamp((context.farewellTime - 400) / 520,0,1));
-      wave = Math.sin(Math.max(0,context.farewellTime - 920) * 2 * Math.PI / 840);
+    } else if (pose === "farewell" || pose === "greeting") {
+      if (pose === "greeting") {
+        waveLift = ease(clamp((t - 280) / 360,0,1)) * (1 - ease(clamp((t - 1220) / 320,0,1)));
+        wave = Math.sin(Math.max(0,t - 590) * 2 * Math.PI / 500);
+      } else {
+        waveLift = ease(clamp((context.farewellTime - 400) / 520,0,1));
+        wave = Math.sin(Math.max(0,context.farewellTime - 920) * 2 * Math.PI / 840);
+      }
       frontElbow = [mix(23,18,waveLift),mix(67,55,waveLift)];
       frontHand = [mix(29,14 + 6 * wave,waveLift),mix(76,35 + 2 * wave * wave,waveLift)];
     }
@@ -239,6 +248,7 @@
     rig["leg-back"].setAttribute("transform", "rotate(" + (-legAngle) + " 44 77)");
     var backFacing = turn >= .5;
     var turnScale = .16 + .84 * Math.abs(Math.cos(Math.PI * turn));
+    if (pose === "greeting") turnScale = 1 - .38 * Math.sin(Math.PI * greetingTurn);
     var turnTransform = "translate(40 0) scale(" + turnScale + " 1) translate(-40 0) ";
     var bodyLean = pose === "strain" ? -14 - strainLoad * 14 + Math.sin(t * Math.PI * 8) * strainLoad * 1.3 : pose === "pull" ? -14 - Math.sin(t * Math.PI) * 5 : pose === "stuck" ? -14 - Math.sin(t * Math.PI * 4) : pose === "bench" ? -2 * ease(t) : pose === "door" ? context.reach * 3 : pose === "grab" ? -14 * ease(t) : pose === "coast" ? mix(-14, 0, release) : pose === "walk" ? walkingStrength * 3 : 0;
     var bodyTransform = turnTransform + "rotate(" + bodyLean + " 40 77)";
@@ -249,6 +259,7 @@
     if (pose === "bench") headScale *= .16 + .84 * Math.abs(Math.cos(Math.PI * benchTurn));
     var headTransform = "translate(" + (-6 * strainLoad) + " " + (2 * strainLoad) + ") translate(40 0) scale(" + headScale + " 1) translate(-40 0) rotate(" + headAngle + " 40 44)";
     var profileFacing = !backFacing && pose !== "observe" && pose !== "farewell" && (pose !== "bench" || benchTurn < .5);
+    if (pose === "greeting") profileFacing = greetingTurn < .5;
     rig.body.setAttribute("transform", bodyTransform);
     rig["body-back"].setAttribute("transform", bodyTransform);
     rig.head.setAttribute("transform", headTransform);
@@ -318,6 +329,10 @@
     panels[current].style.transform = "translate3d(" + (-width * p) + "px,0,0)";
     if (nextIndex !== null) panels[nextIndex].style.transform = "translate3d(" + (width * (1 - p)) + "px,0,0)";
   }
+  function scheduleLobbyGreeting() {
+    lobbyGreetingElapsed = null;
+    lobbyGreetingCue = Math.random() < .6 ? .25 + .4 * Math.random() : null;
+  }
   function commitSlide(index, announce) {
     current = index;
     nextIndex = null;
@@ -326,6 +341,7 @@
     manualElapsed = 0;
     cycleStartX = mascotX;
     configureWalk(false);
+    scheduleLobbyGreeting();
     panels.forEach(function (panel, position) {
       var active = position === current;
       panel.classList.toggle("is-active", active);
@@ -374,7 +390,8 @@
     } else if (time < walkEnd) {
       var walkTime = time - timing.observe;
       mascotX = cycleStartX + walkPosition(walkTime);
-      renderMascot("walk", walkTime / timing.walk, null);
+      if (lobbyGreetingElapsed !== null) renderMascot("greeting", lobbyGreetingElapsed, null);
+      else renderMascot("walk", walkTime / timing.walk, null);
     } else if (time < pullStart) {
       prepareTransition((current + 1) % panels.length);
       renderPanels(0);
@@ -426,6 +443,24 @@
       manualElapsed = Math.min(manualDuration, manualElapsed + delta);
       if (manualElapsed >= manualDuration) commitSlide(nextIndex, true);
     } else {
+      if (!motion.matches && timing.walk >= 2400 && elapsed < walkEnd) {
+        if (lobbyGreetingCue !== null) {
+          var cue = timing.observe + lobbyGreetingCue * timing.walk;
+          if (elapsed + delta >= cue && elapsed <= cue) {
+            delta -= cue - elapsed;
+            elapsed = cue;
+            lobbyGreetingCue = null;
+            lobbyGreetingElapsed = 0;
+          }
+        }
+        if (lobbyGreetingElapsed !== null) {
+          // Pause the walking timeline, not the clock that animates the greeting.
+          var greetingDelta = Math.min(delta,lobbyGreetingDuration - lobbyGreetingElapsed);
+          lobbyGreetingElapsed += greetingDelta;
+          delta -= greetingDelta;
+          if (lobbyGreetingElapsed === lobbyGreetingDuration) lobbyGreetingElapsed = null;
+        }
+      } else lobbyGreetingElapsed = null;
       elapsed = Math.min(duration, elapsed + delta);
       if (elapsed >= duration) {
         if (!motion.matches) mascotX = clamp(width / 2 - 64, 8, Math.max(8, width - 64));
@@ -492,6 +527,7 @@
   function requestSlide(index) {
     if (sessionView !== "lobby") return;
     stopClock();
+    lobbyGreetingElapsed = null;
     if (nextIndex !== null) {
       queuedTarget = index;
       manualNavigation = true;
@@ -500,6 +536,7 @@
       elapsed = 0;
       cycleStartX = mascotX;
       configureWalk(false);
+      scheduleLobbyGreeting();
       manualNavigation = false;
     } else {
       manualNavigation = true;
@@ -572,6 +609,10 @@
       return;
     }
     stopClock();
+    if (motion.matches) {
+      lobbyGreetingCue = null;
+      lobbyGreetingElapsed = null;
+    }
     if (nextIndex !== null) {
       var target = nextIndex;
       queuedTarget = null;
@@ -672,6 +713,8 @@
     var scale = Math.max(entry.width/1671,entry.height/941);
     var x = (entry.width-1671*scale)/2;
     var y = (entry.height-941*scale)/2;
+    var aisleEntranceX = 365;
+    var aisleExitX = 382;
     var requiredWalkway = 50*entry.workshopScale+20;
     x += Math.min(-x,Math.max(0,requiredWalkway-(x+354*scale)));
     entry.art = {scale:scale,x:x,y:y};
@@ -692,12 +735,10 @@
     entry.benchY = y+573*scale;
     var targetX = x+850*scale;
     var footY = entry.benchY+19.2*entry.workshopScale;
-    var nearLeft = x+354*scale;
-    var walkway = Math.max(24*entry.workshopScale+8,nearLeft-26*entry.workshopScale-10);
     entry.roomPoints = [
       {x:entry.width*.5,y:entry.height*.96},
-      {x:walkway,y:entry.height*.96},
-      {x:walkway,y:footY},
+      {x:x+aisleEntranceX*scale,y:entry.height*.96},
+      {x:x+aisleExitX*scale,y:footY},
       {x:targetX,y:footY}
     ];
     entry.roomSegments = [
@@ -876,7 +917,7 @@
     } else if (phase.name === "cross") {
       camera = entry.near;
       showDoor(1, 105);
-      mascot.style.zIndex = "3";
+      // Keep the avatar in front of the jamb until it fits inside the opening.
       var crossDistance = walkPosition(phase.time, entry.cross);
       var fraction = entry.crossDistance ? crossDistance / entry.crossDistance : 1;
       renderActorFrame(frameActor(mix(entry.approachX,entry.crossX,fraction), mix(entry.floor,entry.crossFootY,fraction), "walk", u, {
@@ -947,6 +988,7 @@
       return;
     }
     stopClock();
+    lobbyGreetingElapsed = null;
     renderScene();
     var actorBox = mascot.getBoundingClientRect();
     var floor = lane.getBoundingClientRect().bottom - 40;
@@ -1071,10 +1113,6 @@
     var title = slideTitle(slideIndex);
     slideStage.setAttribute("aria-label",title);
     entryStatus.textContent = title + " (" + (slideIndex+1) + "/" + presentationSlides.length + ")";
-    startWishlist();
-  }
-  function startWishlist() {
-    sendWishlistCommand("ppfs:show-wishlist");
   }
   function sendWishlistCommand(command) {
     if (slideIndex === 0) sendSlideCommand(command);
@@ -1245,7 +1283,6 @@
     entryScene.setAttribute("aria-busy","true");
     entryScene.focus({preventScroll:true});
     slideFrame.title = slideTitle(0);
-    slideFrame.addEventListener("load",startWishlist,{once:true});
     slideFrame.src = presentationSlides[0][0];
     if (motion.matches) { showFirstSlide(); return; }
     dive = {elapsed:0};
