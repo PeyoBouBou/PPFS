@@ -124,10 +124,95 @@ body.ppfs.christmas-slide {
   font: 600 clamp(.85rem, min(3.4vh, 3.15vw), 2rem)/1.42 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
-.gifts-stage {
+.gifts-stage, .fireworks-stage {
   position: relative;
   width: min(100%, 124svh);
   margin-inline: auto;
+}
+
+.fireworks-stage {
+  overflow: hidden;
+  border-radius: .6rem;
+}
+
+.fireworks-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fireworks-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.fireworks-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ppfs .fireworks-phrase {
+  grid-area: 1 / 1;
+  width: max-content;
+  max-width: 96%;
+  margin: 0;
+  color: #fff;
+  font: 900 min(var(--firework-font, 8vw), 22svh)/1.06 var(--fd);
+  letter-spacing: -.025em;
+  text-align: center;
+}
+
+.fireworks-line { display: block; white-space: nowrap; }
+
+.fireworks-letter {
+  display: inline-block;
+  color: color-mix(in srgb, var(--violet-l), var(--cyan-l) var(--spark-tint));
+  -webkit-text-stroke: .045em var(--deep);
+  paint-order: stroke fill;
+  text-shadow: 0 .025em .09em var(--deep);
+}
+
+.ppfs .fireworks-phrase.is-measuring {
+  max-width: none;
+  font-size: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fireworks-phrase {
+    animation: firework-rise .64s cubic-bezier(.2,.75,.3,1) both;
+  }
+
+  .fireworks-phrase.follows-burst { animation-delay: .12s; }
+
+  .fireworks-phrase.is-bursting {
+    z-index: 1;
+    animation: none;
+  }
+
+  .is-bursting .fireworks-letter {
+    animation: firework-letter .72s cubic-bezier(.12,.65,.35,1) forwards;
+  }
+
+  @keyframes firework-rise {
+    from { transform: translateY(38svh) scale(.08); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @keyframes firework-letter {
+    to {
+      transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-spin)) scale(.2);
+      color: var(--amber);
+      opacity: 0;
+    }
+  }
 }
 
 .gifts-scene {

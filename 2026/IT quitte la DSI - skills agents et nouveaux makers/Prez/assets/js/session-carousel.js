@@ -580,7 +580,7 @@
     ["slides/slide-02.html","Livraison de cadeaux du Père Noël","gifts"],
     ["slides/slide-03.html","Les dérives"],
     ["slides/slide-04.html","Gouverner c’est aider à utiliser","gifts"],
-    ["slides/slide-05.html","Gouvernance ? - La révélation"],
+    ["slides/slide-05.html","Le Père Noël n’existe pas","fireworks"],
     ["slides/slide-06.html","Conclusion"]
   ];
   var slideTricks = [
@@ -1268,7 +1268,7 @@
           stopClock();
           finishSlideTransition(false);
         }
-      } else if (presentationSlides[slideIndex][2] === "gifts") sendSlideCommand("ppfs:slide-back");
+      } else if (presentationSlides[slideIndex][2]) sendSlideCommand("ppfs:slide-back");
       else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
       else sendWishlistCommand("ppfs:wishlist-back");
     } else if (sessionView === "diving") returnToWorkshop();
@@ -1284,14 +1284,15 @@
   entryButton.addEventListener("click", beginWorkshopEntry);
   fourthFrame.addEventListener("click", beginFrameDive);
   slideStage.addEventListener("click",function () {
-    sendWishlistCommand("ppfs:wishlist-click");
+    if (presentationSlides[slideIndex][2] === "fireworks") sendSlideCommand("ppfs:slide-next");
+    else sendWishlistCommand("ppfs:wishlist-click");
   });
   window.addEventListener("message",function (event) {
     if (sessionView !== "slide" || slideTransition || event.source !== slideFrame.contentWindow) return;
     if (slideIndex === 0) {
       if (event.data === "ppfs:wishlist-before") returnToWorkshop();
       else if (event.data === "ppfs:wishlist-after") requestPresentationSlide(1);
-    } else if (presentationSlides[slideIndex][2] === "gifts") {
+    } else if (presentationSlides[slideIndex][2]) {
       if (event.data === "ppfs:slide-before") requestPresentationSlide(slideIndex-1);
       else if (event.data === "ppfs:slide-after") requestPresentationSlide(slideIndex+1);
     }
@@ -1312,7 +1313,7 @@
     else if (sessionView === "workshop") beginFrameDive();
     else if (sessionView === "slide") {
       if (slideIndex === 0) sendWishlistCommand("ppfs:wishlist-next");
-      else if (presentationSlides[slideIndex][2] === "gifts") sendSlideCommand("ppfs:slide-next");
+      else if (presentationSlides[slideIndex][2]) sendSlideCommand("ppfs:slide-next");
       else requestPresentationSlide(slideIndex+1);
     }
   });
