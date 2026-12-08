@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Père Noël n’existe pas | PPFS 2026</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
   <link rel="stylesheet" href="../assets/css/slide.css">
   <link rel="stylesheet" href="../assets/css/noel.css">
   <script src="../assets/js/lobby-effects.js" defer></script>
-  <script src="../assets/js/slide-fireworks.js" defer></script>
+  <script src="../assets/js/slide-pensees.js" defer></script>
 </head>
 <body class="ppfs slide christmas-slide">
   <main class="hero christmas-hero" id="ppfs-top" aria-labelledby="fireworks-title">
@@ -20,17 +20,23 @@
     </div>
     <div class="slide-content">
       <h1 class="slide-title" id="fireworks-title"><span class="noel-texte">Le Père Noël</span> <span class="gt">n’existe pas</span></h1>
-      <div class="fireworks-stage">
+      <div class="pensees-stage">
         <img src="../assets/images/gouv-parent_explique_noel.png" width="1672" height="941" alt="Dans un atelier décoré pour Noël, deux parents parlent à leurs enfants attristés.">
-        <div class="fireworks-layer" aria-hidden="true"></div>
-        <p class="fireworks-status" role="status"></p>
+        <div class="pensee" aria-hidden="true" hidden>
+          <span class="pensee-dot"></span>
+          <span class="pensee-dot"></span>
+          <span class="pensee-dot"></span>
+          <p class="pensee-cloud"></p>
+        </div>
+        <p class="pensees-status" role="status"></p>
       </div>
-      <template id="fireworks-phrases">
-        <p><span>Déploiement de</span> <span>nouveaux artefacts</span></p>
-        <p><span>Transparence</span> <span>des fabrications</span></p>
-        <p><span>Ne pas être</span> <span>un manager toxique</span></p>
-        <p><span>Qui est</span> <span>responsable&nbsp;?</span></p>
-        <p><span>Attention à</span> <span>certains biais</span></p>
+      <!-- Ce que pensent les parents : une bulle par appui, en alternant le père (à gauche) et la mère (à droite). -->
+      <template id="pensees-phrases">
+        <p data-parent="pere"><span>Déploiement de</span> <span>nouveaux artefacts</span></p>
+        <p data-parent="mere"><span>Transparence</span> <span>des fabrications</span></p>
+        <p data-parent="pere"><span>Ne pas être</span> <span>un manager toxique</span></p>
+        <p data-parent="mere"><span>Qui est</span> <span>responsable&nbsp;?</span></p>
+        <p data-parent="pere"><span>Attention à</span> <span>certains biais</span></p>
       </template>
     </div>
   </main>

@@ -19,7 +19,7 @@ Speakers : **Pierre Bourdial** et **Nicolas Kirrmann** (Microsoft).
 
 Titre de la session : **L'IT quitte la DSI.** Voir aussi l'image du 4e cadre (`assets/images/cadres/PPFS2026-l-it-quitte-la-dsi.png`).
 
-La présentation s'ouvre hors ligne depuis `index.html`. Cette page contient l'ouverture et l'atelier, pilote l'avatar et affiche les six slides HTML locales.
+La présentation s'ouvre hors ligne depuis `index.html`. Cette page contient l'ouverture et l'atelier, pilote l'avatar et affiche les slides HTML locales.
 
 ## Éléments existants à préserver
 
@@ -47,9 +47,10 @@ Pendant la marche du carrousel, l’avatar peut s’arrêter brièvement à un p
 | 1    | Carrousel d'ouverture animé par l'avatar : titre et intervenants, remerciements aux sponsors, puis self check-in (QR code de l'Amphi C001). | [EXISTE] |
 | 2    | Au clic sur « Démarrer la session », ou avec Flèche droite, PageDown ou Espace : zoom sur l'avatar, qui franchit la porte de l'atelier. | [EXISTE] |
 | 3    | Dans l'atelier, l'avatar part du milieu, suit l'allée au sol à gauche de l'établi, puis passe derrière et s'y accoude l'air pensif. | [EXISTE] |
-| 4    | Quatre cadres affichent les visuels des sessions derrière l'avatar (voir « Les cadres »). | [EXISTE] |
-| 5    | Flèche droite, PageDown, Espace ou clic sur le 4e cadre : l'avatar plonge dans le cadre 2026, puis la slide 1 s'affiche. | [EXISTE] |
-| 6    | Slides 1 à 6 : l'avatar réalise une figure entre deux slides, puis se replace de dos au premier plan. | [EXISTE] |
+| 4    | Quatre cadres derrière l'avatar (voir « Les cadres ») : un clic sur le diplôme Excel ou sur la certification Power Platform affiche ou masque son radar. | [EXISTE] |
+| 5    | Flèche droite, PageDown, Espace ou clic sur le 4e cadre : l'atelier passe en mode Noël (sapin, guirlandes, guirlande lumineuse, bonnet de l'avatar) et une bulle de pensée affiche la liste au Père Noël du maker. | [EXISTE] |
+| 6    | Appui suivant : l'avatar plonge dans le cadre 2026, puis la première slide s'affiche. | [EXISTE] |
+| 7    | Slides : l'avatar réalise une figure entre deux slides, puis se replace de dos au premier plan. | [EXISTE] |
 
 ## Les cadres
 
@@ -57,12 +58,12 @@ Les images sont stockées dans `assets/images/cadres/`.
 
 | Cadre | Contenu                                                      | Fichier                                                    |
 | ----- | ------------------------------------------------------------ | ---------------------------------------------------------- |
-| 1     | Session PPFS 2022 : Gouverner la gouvernance Power Platform  | `PPFS2022-Gouverner_la_gouvernance_Power_Platform.jpeg`    |
+| 1     | Diplôme Excel (cliquable : radar Excel)                      | `diplome-excel.jpg`                                        |
 | 2     | Session PPFS 2023 : Débloquez le potentiel de la Power Platform | `PPFS2023-Débloquez_le_potentiel_de_la_Power_Platform.jpg` |
-| 3     | Session PPFS 2024 : AI vs LowCode                            | `PPFS2024-AI_vs_LowCode.PNG`                               |
+| 3     | Certification Power Platform (cliquable : radar Power Platform) | `certification-power-platform.jpg`                      |
 | 4     | Session PPFS 2026 (session actuelle)                         | `PPFS2026-l-it-quitte-la-dsi.png`                          |
 
-Les trois premiers cadres rappellent les sessions déjà présentées lors des précédents PPFS et ne sont pas interactifs. Le 4e cadre est la porte d'entrée vers les slides. Les quatre affiches restent entières et proportionnées, avec un cadre en bois visible et une fine marge intérieure.
+Le cadre 2 rappelle la session PPFS 2023 et n'est pas interactif. Les cadres 1 et 3 affichent leur radar au clic (scores repris de l'ancienne slide 1 : Excel et Low code). Le 4e cadre est la porte d'entrée vers les slides. Les affiches 2022 et 2024 restent dans `assets/images/cadres/` mais ne sont plus affichées. Les quatre affiches restent entières et proportionnées, avec un cadre en bois visible et une fine marge intérieure.
 
 Attention à la casse et aux accents des noms de fichiers (`.jpeg`, `.jpg`, `.PNG`, « Débloquez ») : ils doivent correspondre exactement aux références dans le code. Si un renommage est nécessaire, mettre à jour toutes les références.
 
@@ -72,11 +73,11 @@ Fil rouge : la métaphore de Noël.
 
 | Slide | Titre | Accroche en place | Reste à préciser |
 | --- | --- | --- | --- |
-| 1 | Les Maker font leur liste au Père Noël. | Une plume écrit dix souhaits sur un parchemin, puis trois radars se succèdent : Excel, Low code et IA. | Aucun texte provisoire. |
-| 2 | Livraison de cadeaux du Père Noël | Quatre zooms successifs révèlent les avantages et les limites sur un parchemin, puis une conclusion s’affiche. | Aucun texte provisoire. |
-| 3 | Mais tous les cadeaux ne sont pas parfaits | Quatre zooms révèlent les difficultés de collaboration, de maîtrise, de management et de financement de l’IA, puis une conclusion s’affiche. | Aucun texte provisoire. |
-| 4 | Gouverner c’est aider à utiliser | Quatre cadeaux illustrent la vision plateforme, la formation et l’accompagnement, le coût des usages et le BYO-AI. | Aucun texte provisoire. |
-| 5 | Le Père Noël n’existe pas | Cinq phrases sur la gouvernance montent au centre, restent lisibles, puis leurs lettres se dispersent en feu d’artifice. | Aucun texte provisoire. |
+| 1 | Les Maker font leur liste au Père Noël. | Retirée du déroulé : la liste au Père Noël est dans la bulle de l'atelier, les radars Excel et Power Platform sur les diplômes. Fichier conservé (type `wishlist` dans `presentationSlides` pour la réinsérer). | Aucun texte provisoire. |
+| 2 | Livraison de cadeaux du Père Noël | Quatre cadeaux cliquables : un clic affiche ou masque le message du cadeau ; une étincelle signale les cadeaux pas encore ouverts. La touche d'avance ouvre le prochain cadeau non ouvert, puis la conclusion. | Aucun texte provisoire. |
+| 3 | Le Père Noël n’existe pas. | Une seule image (`maker-cadeaux-enfants-tristes.png`) réunit les enfants en larmes et les quatre mauvais cadeaux, cliquables comme en slide 2 : collaboration, maîtrise, management et financement de l’IA. Pas de conclusion. | Aucun texte provisoire. |
+| 4 | Gouverner c’est aider à utiliser | Les quatre cadeaux de la famille (vision plateforme, formation et accompagnement, coût des usages, BYO-AI) sont cliquables comme en slide 2. Ensuite, cinq bulles de pensée du père et de la mère (en alternance) affichent les phrases sur la gouvernance, dans l’image. Un clic sur un parent affiche sa pensée suivante. Pas de conclusion. | Aucun texte provisoire. |
+| 5 | Le Père Noël n’existe pas | Retirée du déroulé : ses bulles de pensée sont maintenant dans la slide 4. Fichier conservé (type `steps` dans `presentationSlides` pour la réinsérer). | Aucun texte provisoire. |
 | 6 | Aucun titre affiché | Logo PPFS centré en haut et message de remerciement invitant à donner un retour sur la session. | Aucun texte provisoire. |
 
 Le contenu sera affiné au fur et à mesure : ne pas inventer de contenu au-delà de ces idées sans demande explicite. Utiliser des textes provisoires clairement identifiables (ex. `[À compléter]`).
@@ -110,9 +111,11 @@ La présentation doit rester simple, modulaire et facilement modifiable.
     │   └── noel.css        accent de Noël réutilisable
     ├── js/
     │   ├── lobby-effects.js     effets de l'ouverture et du fond des slides 1 à 6
-    │   ├── slide-wishlist.js   écriture animée de la liste de Noël
-    │   ├── slide-gifts.js      zooms et parchemins des quatre cadeaux
-    │   ├── slide-fireworks.js  apparition et dispersion des phrases
+    │   ├── atelier-noel.js     diplômes et radars de l'atelier, mode Noël et bulle de pensée
+    │   ├── slide-wishlist.js   écriture animée de la liste de Noël (slide 1, retirée du déroulé)
+    │   ├── slide-gifts.js      cadeaux cliquables, messages sur parchemin et bulles des parents (slides 2 à 4)
+    │   ├── slide-pensees.js    bulles de pensée de l'ancienne slide 5 (retirée du déroulé)
+    │   ├── slide-fireworks.js  ancien feu d'artifice des phrases (plus utilisé)
     │   └── session-carousel.js  navigation et animations de l'avatar
     └── images/
         ├── cadres/         images des 4 cadres
@@ -165,9 +168,9 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 | Flèche gauche, Page précédente (PageUp) | Revenir à la slide ou à l'écran précédent, ou annuler la transition vers l'avant. |
 
 - Les télécommandes de présentation envoient généralement PageDown et PageUp : ces touches doivent fonctionner comme les flèches.
-- Sur la slide 1, le premier clic ou la première touche d'avance déroule le parchemin, puis la plume écrit la liste. Une fois la plume arrêtée, chaque clic ou touche d'avance ajoute un radar sans retirer les précédents : Excel, Low code, puis IA. Le nouveau radar se trace avant l'apparition de son titre et de son sous-titre, en blanc comme les libellés d'axes et les valeurs. Après IA, une touche d'avance passe à la slide 2. Le retour retire les radars dans l'ordre inverse jusqu'au parchemin, puis revient à l'atelier.
-- Sur les slides 2 à 4, chaque touche d'avance zoome sur le cadeau suivant et dévoile son texte manuscrit. Après le quatrième cadeau, le plan d'ensemble revient avec la conclusion ; l'appui suivant passe à la slide suivante. Le retour remonte les étapes jusqu'au plan d'ensemble initial, puis revient à la slide précédente.
-- Sur la slide 5, chaque phrase monte du bas en grossissant et reste affichée sur deux lignes. Au clic ou à la touche d’avance, ses lettres se dispersent tandis que la phrase suivante monte derrière elles. Le dernier feu d’artifice précède le passage à la slide 6. Le retour remonte les phrases jusqu’à l’image seule, puis revient à la slide 4. En mouvement réduit, les phrases se remplacent sans animation.
+- Dans l'atelier, le premier appui d'avance passe en mode Noël et affiche la bulle de la liste au Père Noël ; l'appui suivant lance le plongeon. Le retour ferme d'abord les radars ouverts, puis quitte le mode Noël, puis revient à l'écran d'ouverture. Échap ferme les radars.
+- Sur les slides 2 à 4, la touche d'avance ouvre le prochain cadeau pas encore ouvert ; en slide 4, elle affiche ensuite les bulles de pensée des parents une par une ; puis la conclusion s'il y en a une (seule la slide 2 en a). L'appui suivant passe à la slide suivante. Le retour annule la dernière action (clic ou touche), puis revient à la slide précédente.
+- La slide 5 n'est plus dans le déroulé : après la slide 4, l'appui suivant passe directement à la slide 6 (conclusion).
 - Depuis l'atelier, le retour ramène à l'écran d'ouverture quitté. Dans le carrousel et sur les autres slides, il affiche l'écran précédent. Lorsque les pastilles du carrousel ont le focus, les flèches les pilotent directement. La dernière slide ne boucle pas vers la première.
 - Pendant l'entrée dans l'atelier, la plongée dans le cadre ou une transition vers la slide suivante, le retour annule la transition et restaure l'écran de départ.
 - Ces touches ne doivent jamais faire défiler la page (`preventDefault`).
@@ -176,12 +179,13 @@ La présentation doit être pilotable au clavier, à la souris et avec une tél�
 
 ### Souris
 
-- Le bouton « Démarrer la session » ouvre l'atelier. Le clic sur le quatrième cadre ouvre la slide 1.
+- Le bouton « Démarrer la session » ouvre l'atelier. Dans l'atelier, un clic sur le diplôme Excel ou la certification Power Platform affiche ou masque son radar (bouton × ou clic ailleurs pour fermer) ; un clic sur le quatrième cadre fait avancer (mode Noël, puis plongeon).
+- Sur les slides 2 à 4, un clic sur un cadeau affiche son message, un second clic le masque, un clic ailleurs le ferme. En slide 4, un clic sur le père ou la mère affiche sa pensée suivante. Les iframes ne reçoivent pas la souris : `index.html` leur transmet le clic et le survol par message.
 
 ### Animations de transition
 
 - **Entrée dans l’atelier** : l’avatar reste devant le montant de la porte durant la traversée, puis passe dans le décor de l’atelier une fois entièrement dans l’ouverture.
-- **Atelier → slide 1** : l'avatar fléchit les genoux, bondit et plonge tête la première, bras tendus, dans le cadre 2026. Le cadre ondule à l'impact, puis l'avatar réapparaît de dos au premier plan de la slide 1.
+- **Atelier → première slide** : l'avatar fléchit les genoux, bondit et plonge tête la première, bras tendus, dans le cadre 2026. Le cadre ondule à l'impact, puis l'avatar réapparaît de dos au premier plan de la première slide.
 - **Entre les slides** : dans les deux sens, la bibliothèque `slideTricks` tire une figure au hasard, sans rejouer la dernière figure terminée. L'avatar se replace de dos au premier plan à l'arrivée.
   - **Roue** : l'avatar sort et revient par la droite. La slide de destination glisse depuis la droite et l'ancienne sort par la gauche.
   - **Plongeon** : la slide de destination se dévoile en cercle, au point d'impact et au rythme de l'ondulation.
@@ -226,3 +230,5 @@ Une modification n'est terminée que si :
 6. **[FAIT à l'étape 2]** Préparer le contenu de départ des six slides à partir des idées du guide. Les passages signalés par `[À compléter]` restent à affiner.
 7. **[FAIT]** Raccorder les six slides, avec navigation dans les deux sens et acrobaties aléatoires de l'avatar entre les slides.
 8. **[FAIT]** Remplacer les textes provisoires des six slides par le contenu final.
+9. **[FAIT]** Version de Noël : titre « Senior Advisor » pour Nicolas Kirrmann ; diplôme Excel et certification Power Platform cliquables (radars) à la place des cadres 2022 et 2024 ; mode Noël de l'atelier avec bulle de la liste au Père Noël et bonnet de l'avatar ; cadeaux cliquables sur les slides 2 à 4 à la place des zooms ; image unique enfants en larmes + mauvais cadeaux en slide 3 ; bulles de pensée des parents en slide 5 à la place du feu d'artifice ; slide 1 retirée du déroulé.
+10. **[FAIT]** Ajustements : titre de la slide 3 « Le Père Noël n’existe pas. » ; conclusions des slides 3 et 4 retirées ; bulles de pensée des parents déplacées dans l'image de la slide 4 ; slide 5 retirée du déroulé.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gouverner c’est aider à utiliser | PPFS 2026</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
@@ -23,25 +23,44 @@
       <div class="gifts-stage">
         <div class="gifts-scene">
           <img src="../assets/images/gouv-atelier_noel_en_famille.png" width="1672" height="941" alt="Dans un atelier décoré pour Noël, une famille essaie ses jouets derrière quatre cadeaux numérotés.">
+          <button type="button" class="gift-hotspot" style="--x:3%;--y:59%;--w:22%;--h:29%" aria-controls="gift-note-1" aria-expanded="false" aria-label="Cadeau 1 : afficher le message"></button>
+          <button type="button" class="gift-hotspot" style="--x:41%;--y:49%;--w:19%;--h:24%" aria-controls="gift-note-2" data-note-align="start" aria-expanded="false" aria-label="Cadeau 2 : afficher le message"></button>
+          <button type="button" class="gift-hotspot" style="--x:60%;--y:48%;--w:18%;--h:29%" aria-controls="gift-note-3" aria-expanded="false" aria-label="Cadeau 3 : afficher le message"></button>
+          <button type="button" class="gift-hotspot" style="--x:74.5%;--y:54%;--w:22.5%;--h:32%" aria-controls="gift-note-4" aria-expanded="false" aria-label="Cadeau 4 : afficher le message"></button>
+          <button type="button" class="parent-hotspot" data-parent="pere" style="--x:9%;--y:18%;--w:24%;--h:30%" aria-label="Le père : afficher ce qu’il pense"></button>
+          <button type="button" class="parent-hotspot" data-parent="mere" style="--x:36.5%;--y:8%;--w:13.5%;--h:34%" aria-label="La mère : afficher ce qu’elle pense"></button>
+          <div class="pensee pensee-gouvernance" aria-hidden="true" hidden>
+            <span class="pensee-dot"></span>
+            <span class="pensee-dot"></span>
+            <span class="pensee-dot"></span>
+            <p class="pensee-cloud"></p>
+          </div>
+          <p class="pensees-status" role="status"></p>
         </div>
         <div class="gifts-notes" aria-live="polite">
-          <section class="christmas-parchment gifts-note" data-x="20%" data-y="79%" aria-label="Cadeau 1" hidden>
+          <section class="christmas-parchment gifts-note" id="gift-note-1" aria-label="Cadeau 1" hidden>
             <p><span>Vision plateforme</span></p>
           </section>
-          <section class="christmas-parchment gifts-note" data-x="47.5%" data-y="63%" aria-label="Cadeau 2" hidden>
+          <section class="christmas-parchment gifts-note" id="gift-note-2" aria-label="Cadeau 2" hidden>
             <p><span>Former et accompagner</span></p>
           </section>
-          <section class="christmas-parchment gifts-note" data-x="66.5%" data-y="67%" aria-label="Cadeau 3" hidden>
+          <section class="christmas-parchment gifts-note" id="gift-note-3" aria-label="Cadeau 3" hidden>
             <p><span>Afficher le coût des usages</span></p>
           </section>
-          <section class="christmas-parchment gifts-note" data-x="80%" data-y="75%" aria-label="Cadeau 4" hidden>
+          <section class="christmas-parchment gifts-note" id="gift-note-4" aria-label="Cadeau 4" hidden>
             <p><span>Gérer le BYO-AI</span></p>
-          </section>
-          <section class="christmas-parchment gifts-note gifts-conclusion" aria-label="Conclusion" hidden>
-            <p><span>On y arrivera, comme on y est toujours arrivé.</span></p>
           </section>
         </div>
       </div>
+      <!-- Ce que pensent les parents : après les cadeaux, une bulle par appui (le père puis la mère, en alternance).
+           Un clic sur un parent affiche sa pensée suivante. -->
+      <template id="pensees-phrases">
+        <p data-parent="pere"><span>Déploiement de</span> <span>nouveaux artefacts</span></p>
+        <p data-parent="mere"><span>Transparence</span> <span>des fabrications</span></p>
+        <p data-parent="pere"><span>Ne pas être</span> <span>un manager toxique</span></p>
+        <p data-parent="mere"><span>Qui est</span> <span>responsable&nbsp;?</span></p>
+        <p data-parent="pere"><span>Attention à</span> <span>certains biais</span></p>
+      </template>
     </div>
   </main>
 </body>

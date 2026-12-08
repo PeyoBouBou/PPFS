@@ -246,57 +246,258 @@ body.ppfs.christmas-slide {
 }
 
 .gifts-scene {
+  position: relative;
   overflow: hidden;
   border-radius: .6rem;
+  container-type: inline-size;
 }
 
 .gifts-scene img {
   display: block;
   width: 100%;
   height: auto;
-  transform-origin: 0 0;
-  transition: transform .55s ease-in-out;
 }
 
-.gifts-scene.is-zoomed img {
-  transform: translate(calc(50% - 2.5 * var(--gift-x)), calc(66% - 2.5 * var(--gift-y))) scale(2.5);
+/* Zones cliquables posées sur chaque cadeau (position et taille en % de l'image) */
+.gift-hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z, 1);
+  width: var(--w);
+  height: var(--h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.gift-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  border-radius: inherit;
+  box-shadow: 0 0 0 .2vw rgba(255, 233, 170, .95), 0 0 2.2vw .5vw rgba(255, 196, 80, .7), inset 0 0 2.4vw rgba(255, 226, 150, .35);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.gift-hotspot.is-hover::before,
+.gift-hotspot:hover::before { opacity: .65; }
+.gift-hotspot.is-open::before { opacity: 1; }
+.gift-hotspot:focus-visible { outline: none; }
+.gift-hotspot:focus-visible::before { opacity: 1; }
+
+/* Étincelle sur les cadeaux pas encore ouverts */
+.gift-hotspot::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  right: 1%;
+  width: clamp(2rem, 6.2vh, 4.2rem);
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 112 112'%3E%3Cpath d='M50 0C55 37 63 45 100 50 63 55 55 63 50 100 45 63 37 55 0 50 37 45 45 37 50 0Z' fill='%23fff8d6' stroke='%234a2600' stroke-width='7' stroke-linejoin='round' paint-order='stroke'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23ffffff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 .12rem #2a1400) drop-shadow(0 0 .5rem #ffc53d);
+  pointer-events: none;
+}
+
+.gift-hotspot.is-seen::after { content: none; }
 
 .gifts-notes {
   position: absolute;
-  inset: 2% 0 auto;
+  inset: 0;
+  z-index: 5;
   pointer-events: none;
 }
 
 .christmas-slide .gifts-note {
-  width: min(80%, 39rem);
-  padding: clamp(.65rem, 2.6vw, 2rem) clamp(1.4rem, 5vw, 4rem);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(44%, 32rem);
+  margin: 0;
+  padding: clamp(.7rem, 2.3vw, 1.8rem) clamp(1.2rem, 3.4vw, 2.8rem);
   text-align: center;
-  font-size: clamp(1rem, min(3vw, 3.2vh), 2.25rem);
+  font-size: clamp(1rem, min(2.6vw, 3vh), 2.1rem);
+  transform-origin: var(--origin-x, 50%) 100%;
 }
+
+.christmas-slide .gifts-conclusion {
+  top: 3%;
+  right: 0;
+  width: min(80%, 44rem);
+  max-width: none;
+  margin-inline: auto;
+  transform-origin: 50% 0;
+}
+
 
 .gifts-note p { margin: 0; }
 .gifts-note p + p { margin-top: .2em; }
 .gifts-note span { display: inline-block; }
 
-@media (max-width: 640px) {
-  .gifts-notes { position: relative; margin-top: .6rem; }
-  .christmas-slide .gifts-note { width: min(100%, 39rem); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .gifts-note { animation: gifts-note-in .22s ease-out .55s both; }
-  .gifts-note span { animation: wishlist-ink .55s linear .72s both; }
-  .gifts-note p + p span { animation-delay: 1.3s; }
+  .gift-hotspot::after { animation: gift-sparkle 1.6s ease-in-out infinite; }
+  .gifts-note { animation: gifts-note-in .32s cubic-bezier(.2, .9, .3, 1.25) both; }
+  .gifts-note span { animation: wishlist-ink .55s linear .3s both; }
+  .gifts-note p + p span { animation-delay: .85s; }
 
   @keyframes gifts-note-in {
-    from { opacity: 0; transform: translateY(.45em); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: scale(.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes gift-sparkle {
+    0%, 100% { transform: scale(.7) rotate(0deg); opacity: .75; }
+    50% { transform: scale(1.12) rotate(20deg); opacity: 1; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gifts-scene img { transition: none; }
+/* Slide 5 : bulles de pensée des parents */
+.pensees-stage {
+  position: relative;
+  width: min(100%, 124svh);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: .6rem;
+  container-type: inline-size;
+}
+
+.pensees-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pensee {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pensee[hidden] { display: none; }
+
+.ppfs .pensee-cloud {
+  position: absolute;
+  left: var(--cloud-x);
+  top: var(--cloud-y, 1.5%);
+  translate: var(--cloud-shift, -50%) 0;
+  width: max-content;
+  margin: 0;
+  padding: var(--cloud-pad, 1.7cqw 4.6cqw 1.8cqw);
+  background: url("../images/bulle-pensee.svg") center / 100% 100% no-repeat;
+  color: var(--ink);
+  text-align: center;
+  font: 900 var(--cloud-font, 2.95cqw)/1.12 var(--fd);
+  letter-spacing: -.015em;
+  transform-origin: var(--from-x) 90%;
+}
+
+.pensee-cloud span { display: block; }
+.pensee-cloud span + span { color: var(--violet); }
+
+.pensee-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  box-sizing: border-box;
+  border: .22cqw solid var(--ink);
+  border-radius: 50%;
+  background: #fbf7ef;
+  box-shadow: 0 .3cqw .8cqw rgba(4, 10, 31, .4);
+}
+
+/* Le père (à gauche) et la mère (à droite) : position du nuage et des bulles qui partent de leur tête */
+.pensee[data-parent="pere"] { --cloud-x: 46%; --from-x: 47%; }
+.pensee[data-parent="pere"] .pensee-dot:nth-child(1) { --x: 43%; --y: 31%; --s: 1.1cqw; }
+.pensee[data-parent="pere"] .pensee-dot:nth-child(2) { --x: 44%; --y: 26.6%; --s: 1.5cqw; }
+.pensee[data-parent="pere"] .pensee-dot:nth-child(3) { --x: 45%; --y: 22.4%; --s: 2cqw; }
+.pensee[data-parent="mere"] { --cloud-x: 54%; --from-x: 67%; }
+.pensee[data-parent="mere"] .pensee-dot:nth-child(1) { --x: 62%; --y: 31%; --s: 1.1cqw; }
+.pensee[data-parent="mere"] .pensee-dot:nth-child(2) { --x: 61%; --y: 26.6%; --s: 1.5cqw; }
+.pensee[data-parent="mere"] .pensee-dot:nth-child(3) { --x: 59.8%; --y: 22.4%; --s: 2cqw; }
+
+/* Slide 4 : bulles dans l'image « Gouverner c'est aider à utiliser » (le père à gauche, la mère au centre) */
+.pensee-gouvernance {
+  z-index: 3;
+  --cloud-font: 2.3cqw;
+  --cloud-pad: 1.35cqw 3.9cqw 1.45cqw;
+  --cloud-y: 1.2%;
+}
+.pensee-gouvernance[data-parent="pere"] { --cloud-x: 1.4%; --cloud-shift: 0%; --from-x: 88%; }
+.pensee-gouvernance[data-parent="pere"] .pensee-dot:nth-child(1) { --x: 26.6%; --y: 20.2%; --s: .9cqw; }
+.pensee-gouvernance[data-parent="pere"] .pensee-dot:nth-child(2) { --x: 25.2%; --y: 18%; --s: 1.25cqw; }
+.pensee-gouvernance[data-parent="pere"] .pensee-dot:nth-child(3) { --x: 23.4%; --y: 15.6%; --s: 1.65cqw; }
+.pensee-gouvernance[data-parent="mere"] { --cloud-x: 54.5%; --cloud-shift: 0%; --from-x: 8%; }
+.pensee-gouvernance[data-parent="mere"] .pensee-dot:nth-child(1) { --x: 48.6%; --y: 11.6%; --s: .9cqw; }
+.pensee-gouvernance[data-parent="mere"] .pensee-dot:nth-child(2) { --x: 50.6%; --y: 10.6%; --s: 1.25cqw; }
+.pensee-gouvernance[data-parent="mere"] .pensee-dot:nth-child(3) { --x: 52.8%; --y: 9.4%; --s: 1.65cqw; }
+
+.parent-hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  width: var(--w);
+  height: var(--h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 45%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.parent-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, rgba(255, 236, 190, .32), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.parent-hotspot.is-hover::before,
+.parent-hotspot:hover::before { opacity: 1; }
+.parent-hotspot:focus-visible { outline: none; }
+.parent-hotspot:focus-visible::before { opacity: 1; }
+
+.pensees-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pensee.is-appearing .pensee-dot { animation: pensee-pop .26s cubic-bezier(.2, .9, .3, 1.5) both; }
+  .pensee.is-appearing .pensee-dot:nth-child(2) { animation-delay: .13s; }
+  .pensee.is-appearing .pensee-dot:nth-child(3) { animation-delay: .26s; }
+  .pensee.is-appearing .pensee-cloud { animation: pensee-pop .42s cubic-bezier(.2, .9, .3, 1.25) .38s both; }
+  .pensee.is-appearing .pensee-cloud span { animation: wishlist-ink .5s linear .75s both; }
+  .pensee.is-appearing .pensee-cloud span + span { animation-delay: 1.15s; }
+  .pensee.is-leaving { animation: pensee-out .2s ease-in both; }
+
+  @keyframes pensee-pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes pensee-out {
+    to { transform: translateY(-2%); opacity: 0; }
+  }
 }
 
 .wishlist li {
