@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" preserveAspectRatio="none">
+  <defs>
+    <filter id="ombre" x="-6%" y="-8%" width="112%" height="122%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#040a1f" flood-opacity=".45"/></filter>
+    <radialGradient id="papier" cx=".42" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#fbf7ef"/><stop offset="1" stop-color="#efe5d2"/></radialGradient>
+  </defs>
+  <path d="M948.0 280.0 A62.5 62.5 0 0 1 945.5 391.5 A64.9 64.9 0 0 1 887.0 480.0 A56.4 56.4 0 0 1 778.4 503.6 A62.6 62.6 0 0 1 666.9 507.7 A69.9 69.9 0 0 1 552.6 508.0 A56.6 56.6 0 0 1 441.0 508.0 A61.4 61.4 0 0 1 331.9 507.7 A67.7 67.7 0 0 1 221.0 503.6 A56.2 56.2 0 0 1 112.7 479.8 A59.8 59.8 0 0 1 54.5 391.1 A78.3 78.3 0 0 1 52.0 262.8 A47.7 47.7 0 0 1 54.5 168.5 A59.8 59.8 0 0 1 113.0 80.0 A67.7 67.7 0 0 1 221.6 56.4 A56.5 56.5 0 0 1 333.1 52.3 A64.6 64.6 0 0 1 447.4 52.0 A67.9 67.9 0 0 1 559.0 52.0 A55.2 55.2 0 0 1 668.1 52.3 A62.8 62.8 0 0 1 779.0 56.4 A67.5 67.5 0 0 1 887.3 80.2 A53.6 53.6 0 0 1 945.5 168.9 A63.0 63.0 0 0 1 948.0 280.0Z" fill="url(#papier)" stroke="#0b1530" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#ombre)"/>
+</svg>

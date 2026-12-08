@@ -765,3 +765,154 @@ body:is([data-session-view="entering"], [data-session-view="workshop"], [data-se
 @media (prefers-reduced-motion:reduce) {
   .maker-painted-led,.maker-painted-screen { animation:none; }
 }
+
+/* ===== Atelier : diplômes cliquables, radars et mode Noël ===== */
+
+/* Cadres 1 et 3 : diplôme Excel et certification Power Platform (format 3:2, zone image 105 × 70) */
+#maker-gallery .maker-diploma { aspect-ratio:125 / 90; color:inherit; font:inherit; appearance:none; }
+#maker-gallery .maker-diploma:not(:disabled) { pointer-events:auto; cursor:pointer; }
+#maker-gallery .maker-diploma:not(:disabled):hover,
+#maker-gallery .maker-diploma[aria-expanded="true"] {
+  box-shadow:3px 6px 8px rgba(34,20,10,.4), inset 1px 1px 0 #f4cd94, 0 0 0 3px #ffe5a0, 0 0 22px 7px rgba(255,214,120,.8);
+}
+#maker-gallery .maker-diploma:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+
+/* Radars affichés au clic sur les diplômes */
+.maker-radars { position:absolute; inset:0; z-index:14; pointer-events:none; }
+.maker-radar {
+  position:absolute;
+  top:max(4vh, 50vh - min(35vw, 66vh) * .52);
+  width:min(35vw, 66vh);
+  margin:0;
+  box-sizing:border-box;
+  padding:1.6vh 1.4vw 1.4vh;
+  border:1px solid rgba(255,255,255,.16);
+  border-top:4px solid var(--radar-color);
+  border-radius:22px;
+  background:rgba(4,10,31,.9);
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.8);
+  color:#fff;
+  text-align:center;
+  pointer-events:auto;
+}
+.maker-radar[hidden] { display:none; }
+.maker-radar[data-radar="excel"] { left:2.2vw; }
+.maker-radar[data-radar="power-platform"] { right:2.2vw; }
+.maker-radar figcaption h2 { margin:0; color:var(--radar-color); font-size:clamp(1.3rem, 3.8vh, 2.7rem); font-weight:850; line-height:1.1; letter-spacing:-.025em; }
+.maker-radar figcaption p { margin:.25em 0 0; color:#dbe6ff; font-size:clamp(.85rem, 2.1vh, 1.4rem); }
+.maker-radar svg { display:block; width:100%; height:auto; margin-top:.8vh; overflow:visible; }
+.maker-radar-grid { font-size:17px; font-weight:650; fill:#fff; }
+.maker-radar-grid polygon, .maker-radar-grid line { fill:none; stroke:#bac5d6; stroke-opacity:.55; }
+.maker-radar-series { color:var(--radar-color); transform-origin:50% 50%; }
+.maker-radar-series polygon { fill:currentColor; fill-opacity:.24; stroke:currentColor; stroke-width:3; }
+.maker-radar-series circle { fill:#040a1f; stroke:currentColor; stroke-width:2; }
+.maker-radar-series text { fill:#fff; font-size:14px; font-weight:700; }
+.maker-radar-scale { margin:.6vh 0 0; color:#b8c4e0; font-size:clamp(.7rem, 1.5vh, 1rem); }
+.maker-radar-close {
+  position:absolute; top:1vh; right:1vh;
+  width:2.1em; height:2.1em; padding:0;
+  border:1px solid rgba(255,255,255,.18); border-radius:50%;
+  background:rgba(255,255,255,.08); color:#fff;
+  font-family:inherit; font-size:clamp(.9rem, 1.9vh, 1.25rem); font-weight:700; line-height:1;
+  cursor:pointer;
+}
+.maker-radar-close:hover { background:rgba(255,255,255,.18); }
+.maker-radar-close:focus-visible { outline:2px solid var(--radar-color); outline-offset:2px; }
+
+/* Décor de Noël, dans le repère de l'image de l'atelier (1671 × 941) */
+.maker-noel-layer {
+  position:absolute; top:0; left:0;
+  width:1671px; height:941px; max-width:none;
+  transform-origin:0 0;
+  pointer-events:none;
+  opacity:0; visibility:hidden;
+  transition:opacity .8s ease, visibility 0s linear .8s;
+}
+#maker-noel-back { z-index:2; }
+#maker-noel-front { z-index:6; }
+#maker-workshop.is-noel .maker-noel-layer { opacity:1; visibility:visible; transition:opacity .8s ease; }
+.maker-noel-tree { position:absolute; left:88px; top:498px; width:232px; height:auto; max-width:none; filter:drop-shadow(0 14px 14px rgba(28,16,8,.5)); transform-origin:50% 100%; }
+.maker-noel-garland { position:absolute; top:594px; width:366px; height:auto; max-width:none; filter:drop-shadow(0 6px 6px rgba(28,16,8,.45)); transform-origin:50% 0; }
+.maker-noel-garland-left { left:502px; }
+.maker-noel-garland-right { left:852px; }
+.maker-noel-window {
+  position:absolute; left:84px; top:0; width:182px; height:182px;
+  clip-path:polygon(4% 0, 100% 0, 100% 80%, 2% 97%);
+  background-color:rgba(165,200,240,.34);
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0 1.7px, transparent 2.6px),
+    radial-gradient(circle at 70% 60%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 45% 85%, rgba(255,255,255,.9) 0 2px, transparent 2.9px);
+  background-size:46px 46px, 31px 31px, 58px 58px;
+}
+.maker-noel-lights { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.maker-noel-wire { fill:none; stroke:#2b261d; stroke-width:2.4; stroke-linecap:round; }
+.maker-noel-bulb { filter:drop-shadow(0 0 5px rgba(255,226,150,.95)); }
+@media (prefers-reduced-motion:no-preference) {
+  #maker-workshop.is-noel .maker-noel-tree { animation:maker-noel-grow .8s cubic-bezier(.2,.9,.3,1.25) both; }
+  #maker-workshop.is-noel .maker-noel-garland { animation:maker-noel-drop .9s cubic-bezier(.2,.9,.3,1.2) .15s both; }
+  #maker-workshop.is-noel .maker-noel-window { animation:maker-noel-snow 7s linear infinite; }
+  #maker-workshop.is-noel .maker-noel-bulb { animation:maker-noel-twinkle 1.9s ease-in-out var(--twinkle, 0s) infinite; }
+  #session-mascot.is-getting-hat [data-rig="head"] .mascot-noel-hat { transform-box:fill-box; transform-origin:50% 100%; animation:mascot-hat-pop .5s cubic-bezier(.2,.9,.3,1.4) .25s both; }
+}
+@keyframes maker-noel-grow { from { transform:scale(.2); opacity:0; } to { transform:scale(1); opacity:1; } }
+@keyframes maker-noel-drop { from { transform:translateY(-40px) scaleY(.4); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes maker-noel-snow { to { background-position:0 46px, 8px 62px, -6px 58px; } }
+@keyframes maker-noel-twinkle { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+@keyframes mascot-hat-pop { from { transform:translateY(-12px) scale(.3); opacity:0; } to { transform:none; opacity:1; } }
+
+/* Bonnet de Noël de l'avatar */
+#session-mascot .mascot-noel-hat { display:none; }
+#session-mascot.has-noel-hat .mascot-noel-hat { display:inline; }
+
+/* Bulle de pensée du maker */
+.maker-thought { position:absolute; inset:0; z-index:12; pointer-events:none; --tu:10px; }
+.maker-thought[hidden] { display:none; }
+.maker-thought-cloud {
+  position:absolute; left:0; top:0;
+  padding:var(--pad-y, 60px) var(--pad-x, 120px);
+  background:url("../images/bulle-pensee.svg") center / 100% 100% no-repeat;
+  color:#17193a;
+  text-align:left;
+}
+.maker-thought-text {
+  width:max-content;
+  max-width:15.5em;
+  font:600 calc(var(--tu) * 2.35)/1.36 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+}
+.maker-thought-title {
+  margin:0 0 .2em;
+  color:#b3122a;
+  text-align:center;
+  font:inherit;
+  font-size:1.23em;
+  font-weight:700;
+  line-height:1.15;
+}
+.maker-thought-list { margin:0; padding:0; list-style:none; }
+.maker-thought-list li { position:relative; padding-left:1.25em; }
+.maker-thought-list li + li { margin-top:.12em; }
+.maker-thought-list li::before { content:"★"; position:absolute; left:0; top:.08em; color:#d49a14; font-size:.82em; }
+.maker-thought-title span, .maker-thought-list span { display:inline-block; text-wrap:balance; }
+.maker-thought-dot {
+  position:absolute; left:var(--dot-x, 0); top:var(--dot-y, 0);
+  width:var(--dot-size, 20px); height:var(--dot-size, 20px);
+  margin:calc(var(--dot-size, 20px) / -2) 0 0 calc(var(--dot-size, 20px) / -2);
+  box-sizing:border-box;
+  border:calc(var(--tu) * .32) solid #0b1530;
+  border-radius:50%;
+  background:#fbf7ef;
+  box-shadow:0 4px 10px rgba(4,10,31,.4);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .maker-thought.is-appearing .maker-thought-dot { animation:maker-thought-pop .3s cubic-bezier(.2,.9,.3,1.5) both; }
+  .maker-thought.is-appearing .maker-thought-dot:nth-child(2) { animation-delay:.16s; }
+  .maker-thought.is-appearing .maker-thought-dot:nth-child(3) { animation-delay:.32s; }
+  .maker-thought.is-appearing .maker-thought-cloud { animation:maker-thought-pop .45s cubic-bezier(.2,.9,.3,1.25) .48s both; }
+  .maker-thought.is-appearing .maker-thought-title span { animation:maker-ink .6s linear .95s both; }
+  .maker-thought.is-appearing .maker-thought-list span { animation:maker-ink .6s linear calc(1.5s + var(--line) * .5s) both; }
+  .maker-thought.is-leaving { animation:maker-thought-out .22s ease-in both; }
+}
+@keyframes maker-thought-pop { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
+@keyframes maker-thought-out { to { opacity:0; transform:translateY(-12px); } }
+@keyframes maker-ink { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
