@@ -23,6 +23,8 @@
     "excel": {title:"Excel",subtitle:"Tableur, formules & macros",color:"#59e397",scores:[8,9,6,3,4,3,1,2]},
     "power-platform": {title:"Power Platform",subtitle:"Low code : applications & workflows",color:"#d6a4ff",scores:[5,4,8,9,9,8,2,3]}
   };
+  var radarOrder = ["excel","power-platform"];
+  var radarStep = 0;
   var noel = false;
   var noelTimer = 0;
   var leaveTimer = 0;
@@ -265,18 +267,30 @@
     layout: function () {
       if (!thought.hidden) layoutThought();
     },
-    // Avance : ferme les radars, puis passe en mode Noël. Renvoie false quand l'atelier est déjà en mode Noël.
+    // Renvoie false une fois le mode Noël atteint, pour lancer le plongeon.
     advance: function () {
+      if (noel) {
+        closeRadars();
+        return false;
+      }
+      if (radarStep < radarOrder.length) {
+        setRadar(radarOrder[radarStep],true);
+        radarStep++;
+        return true;
+      }
       closeRadars();
-      if (noel) return false;
       enterNoel();
       return true;
     },
     // Retour : ferme les radars, sinon quitte le mode Noël. Renvoie false s'il n'y avait rien à défaire.
     back: function () {
-      if (closeRadars()) return true;
+      if (closeRadars()) {
+        if (!noel) radarStep = 0;
+        return true;
+      }
       if (!noel) return false;
       leaveNoel(true);
+      radarStep = 0;
       if (status) status.textContent = "L’atelier retrouve son décor habituel.";
       return true;
     },
@@ -288,6 +302,7 @@
       hideThought(true);
     },
     reset: function () {
+      radarStep = 0;
       closeRadars();
       setDiplomas(false);
       leaveNoel(false);
