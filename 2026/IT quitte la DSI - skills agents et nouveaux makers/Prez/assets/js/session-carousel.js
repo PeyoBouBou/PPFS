@@ -635,15 +635,11 @@
   var slideStage = document.getElementById("session-slide-stage");
   var slideFrame = slideStage.querySelector(".session-slide-page");
   var slideEffect = document.getElementById("session-slide-effect");
-  // Types : "gifts" (cadeaux cliquables), "steps" (chaque clic ou touche fait avancer la slide),
-  // "wishlist" (ancienne slide 1, à réinsérer au besoin : ["slides/slide-01.html","Les Maker font leur liste au Père Noël.","wishlist"]).
-  // La liste au Père Noël et les radars Excel / Power Platform sont dans l'atelier (assets/js/atelier-noel.js).
-  // Les bulles des parents sont dans la slide 4 ; l'ancienne slide 5 reste disponible : ["slides/slide-05.html","Le Père Noël n’existe pas","steps"].
   var presentationSlides = [
-    ["slides/slide-02.html","Livraison de cadeaux du Père Noël","gifts"],
-    ["slides/slide-03.html","Le Père Noël n’existe pas.","gifts"],
-    ["slides/slide-04.html","Gouverner c’est aider à utiliser","gifts"],
-    ["slides/slide-06.html","Conclusion"]
+    ["slides/slide-01-livraison-cadeaux.html","Livraison de cadeaux du Père Noël","gifts"],
+    ["slides/slide-02-pere-noel.html","Le Père Noël n’existe pas.","gifts"],
+    ["slides/slide-03-gouvernance.html","Gouverner c’est aider à utiliser","gifts"],
+    ["slides/slide-04-conclusion.html","Conclusion"]
   ];
   var atelier = window.ppfsAtelier || null;
   // Une commande envoyée pendant le chargement de la slide (mouvement réduit) attend la fin du chargement.
@@ -993,7 +989,7 @@
     if (arrived) {
       fourthFrame.disabled = false;
       if (atelier) atelier.arrive();
-      entryStatus.textContent = "Vous êtes dans l'atelier du maker. Cliquez sur le diplôme Excel ou la certification Power Platform pour afficher leur radar.";
+      entryStatus.textContent = "Vous êtes dans l'atelier du maker. Appuyez sur Suivant pour afficher le radar Excel.";
       document.getElementById("maker-workshop-title").focus({preventScroll:true});
     }
     if (atelier) atelier.layout();
@@ -1371,8 +1367,7 @@
           stopClock();
           finishSlideTransition(false);
         }
-      } else if (slideType() === "wishlist") sendSlideCommand("ppfs:wishlist-back");
-      else if (slideType()) sendSlideCommand("ppfs:slide-back");
+      } else if (slideType()) sendSlideCommand("ppfs:slide-back");
       else if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
       else returnToWorkshop();
     } else if (sessionView === "diving") returnToWorkshop();
@@ -1392,13 +1387,14 @@
     beginFrameDive();
   }
   entryButton.addEventListener("click", beginWorkshopEntry);
-  fourthFrame.addEventListener("click", advanceWorkshop);
+  fourthFrame.addEventListener("click",function (event) {
+    event.stopPropagation();
+    advanceWorkshop();
+  });
   // Les iframes ne reçoivent pas la souris : le clic et le survol sont transmis à la slide, le focus reste ici.
   slideStage.addEventListener("click",function (event) {
     var type = slideType();
     if (type === "gifts") sendSlideCommand({type:"ppfs:slide-click",x:event.clientX,y:event.clientY});
-    else if (type === "steps" || type === "fireworks") sendSlideCommand("ppfs:slide-next");
-    else if (type === "wishlist") sendSlideCommand("ppfs:wishlist-click");
   });
   var pointerMessage = null;
   var pointerFrame = 0;
@@ -1424,10 +1420,10 @@
     }
     var type = slideType();
     if (!type) return;
-    if (data === (type === "wishlist" ? "ppfs:wishlist-before" : "ppfs:slide-before")) {
+    if (data === "ppfs:slide-before") {
       if (slideIndex > 0) requestPresentationSlide(slideIndex-1);
       else returnToWorkshop();
-    } else if (data === (type === "wishlist" ? "ppfs:wishlist-after" : "ppfs:slide-after")) {
+    } else if (data === "ppfs:slide-after") {
       requestPresentationSlide(slideIndex+1);
     }
   });
@@ -1446,8 +1442,7 @@
     else if (sessionView === "lobby") beginWorkshopEntry();
     else if (sessionView === "workshop") advanceWorkshop();
     else if (sessionView === "slide") {
-      if (slideType() === "wishlist") sendSlideCommand("ppfs:wishlist-next");
-      else if (slideType()) sendSlideCommand("ppfs:slide-next");
+      if (slideType()) sendSlideCommand("ppfs:slide-next");
       else requestPresentationSlide(slideIndex+1);
     }
   });

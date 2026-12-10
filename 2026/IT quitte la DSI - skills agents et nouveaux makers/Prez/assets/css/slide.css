@@ -71,52 +71,6 @@ body.ppfs.christmas-slide {
   .closing-message .gt { animation: none; }
 }
 
-.wishlist-slide .slide-content > .wishlist-chart-hint {
-  margin: .4rem 0 0;
-  color: #dbe6ff;
-  text-align: center;
-  font-size: clamp(.8rem, 2vw, 1rem);
-}
-
-.wishlist-charts {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(.25rem, 1vw, 1rem);
-}
-
-.wishlist-chart {
-  flex: 1;
-  min-width: 0;
-  max-width: 48rem;
-  margin: 0;
-  color: #fff;
-  text-align: center;
-}
-
-.wishlist-chart svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: min(59vh, 33rem);
-}
-
-.wishlist-radar-grid { font-size: 17px; font-weight: 650; fill: #fff; }
-.wishlist-radar-grid polygon, .wishlist-radar-grid line { fill: none; stroke: #bac5d6; stroke-opacity: .62; }
-.wishlist-radar-series { color: var(--radar-color); transform-origin: 50% 50%; }
-.wishlist-radar-series polygon { fill: currentColor; fill-opacity: .24; stroke: currentColor; stroke-width: 3; }
-.wishlist-radar-series circle { fill: var(--deep); stroke: currentColor; stroke-width: 2; }
-.wishlist-radar-series text { fill: #fff; font-size: 14px; font-weight: 700; }
-.ppfs .wishlist-chart figcaption h2 { color: #fff; margin: 0; font-size: clamp(1.25rem, 3vw, 2.15rem); line-height: 1.1; }
-.ppfs .wishlist-chart figcaption p { color: #fff; margin: .2em 0 0; font-size: clamp(.95rem, 2vw, 1.3rem); }
-.ppfs .wishlist-chart-scale { color: #fff; margin: .85rem 0 0; text-align: center; font-size: clamp(.8rem, 1.5vw, 1rem); }
-
-@media (max-width: 640px) {
-  .wishlist-charts { flex-wrap: wrap; }
-  .wishlist-chart { flex: 0 1 min(100%, 28rem); }
-  .wishlist-chart svg { max-height: 23vh; }
-}
-
 .christmas-slide .slide-title {
   font-family: var(--fd);
   font-size: clamp(1.4rem, min(4.8vw, 6vh), 4.5rem);
@@ -154,95 +108,10 @@ body.ppfs.christmas-slide {
   font: 600 clamp(.85rem, min(3.4vh, 3.15vw), 2rem)/1.42 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
 }
 
-.gifts-stage, .fireworks-stage {
+.gifts-stage {
   position: relative;
   width: min(100%, 124svh);
   margin-inline: auto;
-}
-
-.fireworks-stage {
-  overflow: hidden;
-  border-radius: .6rem;
-}
-
-.fireworks-stage img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.fireworks-layer {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.fireworks-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.ppfs .fireworks-phrase {
-  grid-area: 1 / 1;
-  width: max-content;
-  max-width: 96%;
-  margin: 0;
-  color: #fff;
-  font: 900 min(var(--firework-font, 8vw), 22svh)/1.06 var(--fd);
-  letter-spacing: -.025em;
-  text-align: center;
-}
-
-.fireworks-line { display: block; white-space: nowrap; }
-
-.fireworks-letter {
-  display: inline-block;
-  color: color-mix(in srgb, var(--violet-l), var(--cyan-l) var(--spark-tint));
-  -webkit-text-stroke: .045em var(--deep);
-  paint-order: stroke fill;
-  text-shadow: 0 .025em .09em var(--deep);
-}
-
-.ppfs .fireworks-phrase.is-measuring {
-  max-width: none;
-  font-size: 100px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .fireworks-phrase {
-    animation: firework-rise .64s cubic-bezier(.2,.75,.3,1) both;
-  }
-
-  .fireworks-phrase.follows-burst { animation-delay: .12s; }
-
-  .fireworks-phrase.is-bursting {
-    z-index: 1;
-    animation: none;
-  }
-
-  .is-bursting .fireworks-letter {
-    animation: firework-letter .72s cubic-bezier(.12,.65,.35,1) forwards;
-  }
-
-  @keyframes firework-rise {
-    from { transform: translateY(38svh) scale(.08); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
-
-  @keyframes firework-letter {
-    to {
-      transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-spin)) scale(.2);
-      color: var(--amber);
-      opacity: 0;
-    }
-  }
 }
 
 .gifts-scene {
@@ -343,8 +212,13 @@ body.ppfs.christmas-slide {
 @media (prefers-reduced-motion: no-preference) {
   .gift-hotspot::after { animation: gift-sparkle 1.6s ease-in-out infinite; }
   .gifts-note { animation: gifts-note-in .32s cubic-bezier(.2, .9, .3, 1.25) both; }
-  .gifts-note span { animation: wishlist-ink .55s linear .3s both; }
+  .gifts-note span { animation: slide-ink .55s linear .3s both; }
   .gifts-note p + p span { animation-delay: .85s; }
+
+  @keyframes slide-ink {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
 
   @keyframes gifts-note-in {
     from { opacity: 0; transform: scale(.4); }
@@ -355,22 +229,6 @@ body.ppfs.christmas-slide {
     0%, 100% { transform: scale(.7) rotate(0deg); opacity: .75; }
     50% { transform: scale(1.12) rotate(20deg); opacity: 1; }
   }
-}
-
-/* Slide 5 : bulles de pensée des parents */
-.pensees-stage {
-  position: relative;
-  width: min(100%, 124svh);
-  margin-inline: auto;
-  overflow: hidden;
-  border-radius: .6rem;
-  container-type: inline-size;
-}
-
-.pensees-stage img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .pensee {
@@ -414,17 +272,7 @@ body.ppfs.christmas-slide {
   box-shadow: 0 .3cqw .8cqw rgba(4, 10, 31, .4);
 }
 
-/* Le père (à gauche) et la mère (à droite) : position du nuage et des bulles qui partent de leur tête */
-.pensee[data-parent="pere"] { --cloud-x: 46%; --from-x: 47%; }
-.pensee[data-parent="pere"] .pensee-dot:nth-child(1) { --x: 43%; --y: 31%; --s: 1.1cqw; }
-.pensee[data-parent="pere"] .pensee-dot:nth-child(2) { --x: 44%; --y: 26.6%; --s: 1.5cqw; }
-.pensee[data-parent="pere"] .pensee-dot:nth-child(3) { --x: 45%; --y: 22.4%; --s: 2cqw; }
-.pensee[data-parent="mere"] { --cloud-x: 54%; --from-x: 67%; }
-.pensee[data-parent="mere"] .pensee-dot:nth-child(1) { --x: 62%; --y: 31%; --s: 1.1cqw; }
-.pensee[data-parent="mere"] .pensee-dot:nth-child(2) { --x: 61%; --y: 26.6%; --s: 1.5cqw; }
-.pensee[data-parent="mere"] .pensee-dot:nth-child(3) { --x: 59.8%; --y: 22.4%; --s: 2cqw; }
-
-/* Slide 4 : bulles dans l'image « Gouverner c'est aider à utiliser » (le père à gauche, la mère au centre) */
+/* Bulles des parents dans la scene de gouvernance. */
 .pensee-gouvernance {
   z-index: 3;
   --cloud-font: 2.3cqw;
@@ -486,7 +334,7 @@ body.ppfs.christmas-slide {
   .pensee.is-appearing .pensee-dot:nth-child(2) { animation-delay: .13s; }
   .pensee.is-appearing .pensee-dot:nth-child(3) { animation-delay: .26s; }
   .pensee.is-appearing .pensee-cloud { animation: pensee-pop .42s cubic-bezier(.2, .9, .3, 1.25) .38s both; }
-  .pensee.is-appearing .pensee-cloud span { animation: wishlist-ink .5s linear .75s both; }
+  .pensee.is-appearing .pensee-cloud span { animation: slide-ink .5s linear .75s both; }
   .pensee.is-appearing .pensee-cloud span + span { animation-delay: 1.15s; }
   .pensee.is-leaving { animation: pensee-out .2s ease-in both; }
 
@@ -497,82 +345,5 @@ body.ppfs.christmas-slide {
 
   @keyframes pensee-out {
     to { transform: translateY(-2%); opacity: 0; }
-  }
-}
-
-.wishlist li {
-  margin: 0 0 .22em;
-}
-
-.wishlist li > span {
-  position: relative;
-  display: inline-block;
-}
-
-.wishlist li > span::before {
-  content: "–";
-  margin-right: .35em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .wishlist-unrolling .wishlist {
-    position: relative;
-    animation: wishlist-unroll .9s ease-in-out both;
-  }
-
-  .wishlist-unrolling .wishlist li { visibility: hidden; }
-
-  .wishlist-unrolling .wishlist::after {
-    content: "";
-    position: absolute;
-    inset-inline: 5%;
-    height: clamp(.45rem, 2vh, 1.2rem);
-    border-radius: 50%;
-    background: linear-gradient(#8a4e24, #f5cd88 42%, #ac6631);
-    transform: translateY(-100%);
-    animation: wishlist-roll-edge .9s ease-in-out both;
-  }
-
-  .wishlist-writing .wishlist li > span {
-    animation: wishlist-ink .65s linear calc(var(--line) * .72s) both;
-  }
-
-  .wishlist-writing .wishlist li {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  .wishlist-writing .wishlist li::after {
-    content: "";
-    position: absolute;
-    bottom: .24em;
-    width: 3.4em;
-    aspect-ratio: 907 / 852;
-    background: url("../images/plume_ecrire.png") center / contain no-repeat;
-    pointer-events: none;
-    animation: wishlist-quill .65s linear calc(var(--line) * .72s) both;
-  }
-
-  @keyframes wishlist-unroll {
-    from { clip-path: inset(0 0 94% 0); }
-    to { clip-path: inset(0); }
-  }
-
-  @keyframes wishlist-roll-edge {
-    from { top: 6%; opacity: 1; }
-    82% { opacity: 1; }
-    to { top: 100%; opacity: 0; }
-  }
-
-  @keyframes wishlist-ink {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
-  }
-
-  @keyframes wishlist-quill {
-    0% { left: 0; opacity: 0; }
-    5%, 95% { opacity: 1; }
-    100% { left: 100%; opacity: 0; }
   }
 }
